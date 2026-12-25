@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>飲料菜單架構比對 · 模板規格 · 視覺架構</title>
+    <title>飲料菜單架構比對 · 模板 · 視覺 · 資料結構</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -48,6 +48,15 @@
             data-view="visual"
           >
             菜單視覺架構比對
+          </button>
+          <button
+            type="button"
+            id="tab-datastructure"
+            class="view-tab"
+            aria-selected="false"
+            data-view="datastructure"
+          >
+            菜單內容資料結構比對
           </button>
         </nav>
       </div>
@@ -299,9 +308,107 @@
       </section>
     </main>
 
+    <main
+      id="view-datastructure"
+      class="main view-panel"
+      hidden
+      aria-labelledby="ds-heading"
+    >
+      <header class="template-hero visual-hero">
+        <h2 id="ds-heading">菜單內容資料結構比對</h2>
+        <div id="ds-meta" class="template-meta"></div>
+      </header>
+
+      <section class="template-section" aria-label="資料結構類型">
+        <h3 class="section-title">4 種資料結構類型（點擊篩選品牌）</h3>
+        <p class="filter-hint">點選任一類型卡片，下方矩陣與 14 品牌卡片會依類型 A～D 篩選；再點一次可取消。</p>
+        <div id="ds-types" class="archetype-grid ds-type-grid"></div>
+      </section>
+
+      <section
+        id="ds-matrix-section"
+        class="template-section"
+        aria-label="六維度比較矩陣"
+      >
+        <div class="template-module-toolbar">
+          <div>
+            <h3 class="section-title">6 大資料結構維度比較矩陣</h3>
+            <p id="ds-result-count" class="filter-hint"></p>
+          </div>
+          <div class="template-filters visual-filters ds-filters">
+            <label class="search-wrap">
+              <span class="sr-only">搜尋品牌或欄位關鍵字</span>
+              <input
+                type="search"
+                id="ds-search"
+                placeholder="搜尋品牌、計價、加料、額外表…"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              資料結構類型
+              <select id="ds-filter-type">
+                <option value="">全部 A～D</option>
+                <option value="A">A 精簡單維度型</option>
+                <option value="B">B 標準容量雙欄型</option>
+                <option value="C">C 多維度計價與包裝型</option>
+                <option value="D">D 高密度客製規則型</option>
+              </select>
+            </label>
+            <label>
+              計價維度
+              <select id="ds-filter-pricing">
+                <option value="">全部</option>
+                <option value="single">單一價</option>
+                <option value="ml">M／L（含中／大）</option>
+                <option value="lbottle">L／瓶</option>
+                <option value="ratio">做法比例（茶乳／乳茶）</option>
+                <option value="qty">數量組（入數）</option>
+              </select>
+            </label>
+            <label>
+              非飲品／額外資料表
+              <select id="ds-filter-extra">
+                <option value="">全部</option>
+                <option value="yes">含額外資料表或點心周邊</option>
+                <option value="no">無明顯額外資料表</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="ds-matrix-scroll table-scroll">
+          <table class="brands-table ds-matrix-table" id="ds-matrix-table">
+            <thead>
+              <tr>
+                <th scope="col" class="ds-col-brand">品牌</th>
+                <th scope="col">品項欄位豐富度</th>
+                <th scope="col">單行合併寫法</th>
+                <th scope="col">規格與計價維度</th>
+                <th scope="col">糖冰與冷熱掛載</th>
+                <th scope="col">加料與客製結構</th>
+                <th scope="col">非飲品與額外表</th>
+                <th scope="col" class="ds-col-key">最關鍵差異</th>
+              </tr>
+            </thead>
+            <tbody id="ds-matrix-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="template-section" aria-label="品牌資料結構卡片">
+        <h3 class="section-title">14 品牌資料結構卡片</h3>
+        <div id="ds-brands" class="visual-brand-grid"></div>
+      </section>
+
+      <section class="template-section" aria-label="待確認清單">
+        <h3 class="section-title">待確認清單</h3>
+        <div id="ds-pending" class="pending-global"></div>
+      </section>
+    </main>
+
     <footer class="site-footer">
       <p>
-        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>
+        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>
         · 靜態比對頁，不修改原始資料
       </p>
     </footer>
@@ -325,6 +432,7 @@
 
     <script src="template.js" defer></script>
     <script src="visual.js" defer></script>
+    <script src="datastructure.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

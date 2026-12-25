@@ -9,11 +9,13 @@
 | `data/brands.json` | 14 品牌完整菜單架構資料（跨品牌比對用） |
 | `data/universal-template-spec.json` | 通用飲料菜單管理模板規格（8 模組、邊界案例、待確認清單） |
 | `data/visual-architecture.json` | 14 品牌菜單視覺架構（5 種版型原型 A～E、配色／版面／圖像／糖冰視覺） |
-| `index.html` | 頁面骨架（三頁籤：跨品牌比對／模板規格／視覺架構） |
+| `data/data-structure-compare.json` | 14 品牌菜單內容資料結構（4 種類型 A～D、六維度矩陣、品牌卡片） |
+| `index.html` | 頁面骨架（四頁籤：架構比對／模板規格／視覺架構／資料結構） |
 | `styles.css` | 樣式 |
 | `app.js` | 讀取 brands、指標、圖表、表格篩選、並排對照、品牌詳情、頁籤切換 |
 | `template.js` | 讀取 universal-template-spec、模組展開、篩選與邊界案例區 |
 | `visual.js` | 讀取 visual-architecture、版型卡片篩選、品牌視覺卡片、設計模式摘要 |
+| `datastructure.js` | 讀取 data-structure-compare、類型卡片篩選、六維度矩陣、品牌結構卡片 |
 
 ## `data/brands.json` 資料結構
 
@@ -36,6 +38,14 @@
 - **每品牌**：`archetypeId`、`layout`、`colorAndStyle`、`imagery`、`categoryAndPrice`、`optionsAndIcons`、`distinctiveFeatures` 等，與架構比對的 `brands.json` 分開維護。
 - **更新步驟**：修改 JSON 後驗證語法；本機靜態伺服器切換至視覺架構頁籤，確認 5 張版型卡、篩選與搜尋、14 張品牌卡與模式摘要表正常。
 - **與其他資料關係**：不修改 `brands.json` 或 `universal-template-spec.json`；三檔各自對應一個頁籤。
+
+## `data/data-structure-compare.json` 維護方式
+
+- **用途**：驅動頂部頁籤「菜單內容資料結構比對」——4 種後台資料結構類型（A～D）、6 維度比較矩陣、14 品牌資料結構卡片與待確認清單。
+- **來源**：僅依 `brands-analysis.json` 整理內容；**勿編造**品項、價格或品牌名（圖面未印名稱者維持「待確認」）。
+- **頂層欄位**：`generatedAt`、`topic`、`source`、`brandCount`（14）、`analysisDimensions`、`structureTypes`、`comparisonMatrix`、`brands[]`、`mergedRowFinding`、`pending`。
+- **更新步驟**：修改 JSON 後驗證語法；本機靜態伺服器切換至資料結構頁籤，確認 4 張類型卡、篩選／搜尋與矩陣列數正常。
+- **與其他資料關係**：不修改 `brands.json`、`universal-template-spec.json` 或 `visual-architecture.json`；四檔各自對應一個頁籤。
 
 ## 新增品牌（增量更新）
 
@@ -74,3 +84,10 @@ python3 -m http.server 8080
 2. 點選版型 D 卡片，品牌列表只剩 D 類；再點一次卡片可取消篩選。
 3. 方向選「直式」、圖片選「插畫」，列表應縮小且無 Console 錯誤。
 4. 搜尋「漸層」可找到糖冰色條相關品牌；底部三張表摘要分類標題、價格對齊與糖冰手法分布。
+
+**菜單內容資料結構比對**
+
+1. 切換至「菜單內容資料結構比對」，可見 4 張類型 A～D 卡片與下方矩陣。
+2. 點選類型 B 卡片，矩陣與品牌卡應只剩 B 類品牌；再點一次可取消。
+3. 計價維度選「L／瓶」、搜尋「回購」應可縮小列表且無 Console 錯誤。
+4. 品牌卡六維度與「最關鍵差異」與 JSON 內容一致；底部待確認清單有琥珀標籤。

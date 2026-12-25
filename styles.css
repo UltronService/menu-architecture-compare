@@ -1327,3 +1327,102 @@ body {
   max-width: 16rem;
   color: var(--ink);
 }
+
+@media (max-width: 640px) {
+  .view-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+    margin-right: -0.5rem;
+  }
+
+  .view-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 0.5rem 0.85rem;
+  }
+}
+
+.ds-type-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.ds-core-diff {
+  margin: 0 0 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.ds-matrix-scroll {
+  margin-top: 1rem;
+  max-height: none;
+}
+
+.ds-matrix-table {
+  min-width: 72rem;
+  font-size: 0.82rem;
+}
+
+.ds-matrix-table th {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: normal;
+  min-width: 8rem;
+}
+
+.ds-col-brand {
+  min-width: 9rem;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 2px 0 0 var(--border);
+}
+
+.ds-matrix-table tbody th.ds-brand-cell {
+  font-weight: 600;
+  vertical-align: top;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  box-shadow: 2px 0 0 var(--border);
+  z-index: 1;
+}
+
+.ds-col-key {
+  min-width: 12rem;
+}
+
+.ds-key-diff {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  background: #faf8f4;
+}
+
+.ds-cell-ok {
+  color: var(--ink-muted);
+}
+
+.ds-cell-note {
+  background: #fff8ef;
+}
+
+.ds-dl dt {
+  margin-top: 0.5rem;
+}
+
+.ds-pending-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--ink-muted);
+}
