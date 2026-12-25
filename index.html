@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>跨品牌飲料菜單架構比對</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app-error" class="app-error" hidden role="alert"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <p class="eyebrow">Menu Architecture Compare</p>
+        <h1>跨品牌飲料菜單架構比對</h1>
+        <p id="meta-note" class="meta-note"></p>
+        <p id="meta-generated" class="meta-generated"></p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="kpi-section" aria-label="關鍵指標">
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </section>
+
+      <section class="charts-section" aria-label="圖表總覽">
+        <h2 class="section-title">視覺化總覽</h2>
+        <div class="charts-grid">
+          <figure class="chart-card">
+            <figcaption>各品牌品項數</figcaption>
+            <div id="chart-items" class="chart-host" role="img" aria-label="各品牌品項數長條圖"></div>
+          </figure>
+          <figure class="chart-card">
+            <figcaption>價格區間（啞鈴圖）</figcaption>
+            <div id="chart-price" class="chart-host" role="img" aria-label="各品牌價格區間啞鈴圖"></div>
+          </figure>
+          <figure class="chart-card chart-card-wide">
+            <figcaption>尺寸系統與客製化摘要</figcaption>
+            <div id="chart-size-custom" class="chart-host" role="img" aria-label="尺寸系統與客製化摘要圖"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="compare-section" aria-label="品牌並排比較">
+        <div class="compare-toolbar">
+          <h2 class="section-title">並排比較</h2>
+          <p class="hint">在表格中勾選 2～4 個品牌</p>
+        </div>
+        <div id="compare-panel" class="compare-panel compare-panel--empty">
+          <p class="compare-placeholder">尚未選擇品牌</p>
+        </div>
+      </section>
+
+      <section class="table-section" aria-label="品牌比較表">
+        <div class="table-toolbar">
+          <h2 class="section-title">比較總表</h2>
+          <div class="toolbar-controls">
+            <label class="search-wrap">
+              <span class="sr-only">搜尋品牌或關鍵字</span>
+              <input
+                type="search"
+                id="filter-search"
+                placeholder="搜尋品牌、尺寸、價格帶…"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              價格帶
+              <select id="filter-price-band">
+                <option value="">全部</option>
+              </select>
+            </label>
+            <label>
+              規格制度
+              <select id="filter-size-bucket">
+                <option value="">全部</option>
+                <option value="M/L">M／L（含中／大）</option>
+                <option value="L/瓶">L／瓶</option>
+                <option value="單一規格">單一規格</option>
+                <option value="依分類不同">依分類不同</option>
+              </select>
+            </label>
+            <label>
+              促銷規則
+              <select id="filter-promo">
+                <option value="">全部</option>
+                <option value="buy5">買五送一</option>
+                <option value="bottle">回購瓶折價</option>
+                <option value="none">無列印促銷</option>
+              </select>
+            </label>
+            <label>
+              加料定價
+              <select id="filter-topping">
+                <option value="">全部</option>
+                <option value="single">單一／統一加價</option>
+                <option value="tiered">多階定價</option>
+                <option value="pending">待確認</option>
+              </select>
+            </label>
+            <label>
+              雙語標示
+              <select id="filter-bilingual">
+                <option value="">全部</option>
+                <option value="yes">有雙語／英文分類</option>
+                <option value="no">無明顯雙語</option>
+              </select>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-pending-only" />
+              僅顯示含待確認
+            </label>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="brands-table" class="brands-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-check">比較</th>
+                <th scope="col" data-sort="name" class="sortable">品牌</th>
+                <th scope="col" data-sort="itemCount" class="sortable num">品項數</th>
+                <th scope="col" data-sort="categoryCount" class="sortable num">分類數</th>
+                <th scope="col" data-sort="sizeBucket" class="sortable">規格制度</th>
+                <th scope="col" data-sort="customization" class="sortable">甜度／冰量／加料</th>
+                <th scope="col" data-sort="priceMin" class="sortable num">最低價</th>
+                <th scope="col" data-sort="priceMax" class="sortable num">最高價</th>
+                <th scope="col" data-sort="pending" class="sortable num">待確認</th>
+                <th scope="col" class="col-action">詳情</th>
+              </tr>
+            </thead>
+            <tbody id="brands-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>資料來源：<code>data/brands.json</code> · 靜態比對頁，不修改原始資料</p>
+    </footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="brand-drawer"
+    class="brand-drawer"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    hidden
+  >
+    <header class="drawer-header">
+      <h2 id="drawer-title"></h2>
+      <button type="button" id="drawer-close" class="btn-icon" aria-label="關閉詳情">
+        ×
+      </button>
+    </header>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
