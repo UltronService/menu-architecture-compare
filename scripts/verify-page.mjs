@@ -6,47 +6,101 @@ const outDir = "/opt/cursor/artifacts";
 
 const consoleErrors = [];
 
-async function runViewport(browser, name, options) {
+/**
+ * @param {import('playwright').Browser} browser
+ * @param {string} name
+ * @param {import('playwright').BrowserContextOptions} options
+ * @param {'compare' | 'template'} mode
+ */
+async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   page.on("console", (msg) => {
     if (msg.type() === "error") {
-      consoleErrors.push(`[${name}] ${msg.text()}`);
+      consoleErrors.push(`[${name}/${mode}] ${msg.text()}`);
     }
   });
   page.on("pageerror", (err) => {
-    consoleErrors.push(`[${name}] pageerror: ${err.message}`);
+    consoleErrors.push(`[${name}/${mode}] pageerror: ${err.message}`);
   });
   const res = await page.goto(base, { waitUntil: "networkidle" });
   if (!res || !res.ok()) {
-    throw new Error(`${name}: HTTP ${res?.status()}`);
+    throw new Error(`${name}/${mode}: HTTP ${res?.status()}`);
   }
-  await page.waitForSelector("#kpi-grid .kpi-card", { timeout: 15000 });
-  await page.waitForSelector("#brands-tbody tr", { timeout: 15000 });
-  const brandCount = await page.locator("#brands-tbody tr").count();
-  if (brandCount !== 14) {
-    throw new Error(`${name}: expected 14 rows, got ${brandCount}`);
+
+  if (mode === "compare") {
+    await page.waitForSelector("#kpi-grid .kpi-card", { timeout: 15000 });
+    await page.waitForSelector("#brands-tbody tr", { timeout: 15000 });
+    const brandCount = await page.locator("#brands-tbody tr").count();
+    if (brandCount !== 14) {
+      throw new Error(`${name}: expected 14 rows, got ${brandCount}`);
+    }
+    await page.fill("#filter-search", "麻古");
+    await page.selectOption("#filter-promo", "buy5");
+    await page.waitForTimeout(300);
+    await page.fill("#filter-search", "");
+    await page.selectOption("#filter-promo", "");
+    await page.waitForTimeout(200);
+    await page.locator(".compare-check").first().check();
+    await page.locator(".compare-check").nth(3).check();
+    await page.waitForSelector(".compare-card", { timeout: 8000 });
+    await page.locator("#brands-tbody tr.row-brand").first().click();
+    await page.waitForSelector("#brand-drawer.is-open", { timeout: 8000 });
+    await page.screenshot({
+      path: `${outDir}/verify-${name}.png`,
+      fullPage: true,
+    });
+  } else {
+    await page.click("#tab-template");
+    await page.waitForSelector("#view-template:not([hidden])", {
+      timeout: 10000,
+    });
+    await page.waitForSelector("#template-modules .module-card", {
+      timeout: 15000,
+    });
+    const moduleCount = await page.locator("#template-modules .module-card").count();
+    if (moduleCount !== 8) {
+      throw new Error(`${name}: expected 8 modules, got ${moduleCount}`);
+    }
+    await page.locator("#template-required-only").check();
+    await page.waitForTimeout(200);
+    await page.fill("#template-field-search", "品牌名稱");
+    await page.waitForTimeout(300);
+    await page.locator("#template-edge .edge-card").first().waitFor({
+      timeout: 8000,
+    });
+    const edgeCount = await page.locator("#template-edge .edge-card").count();
+    if (edgeCount !== 8) {
+      throw new Error(`${name}: expected 8 edge cases, got ${edgeCount}`);
+    }
+    const shotName =
+      name === "desktop" ? "verify-template-desktop" : "verify-template-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
   }
-  await page.fill("#filter-search", "麻古");
-  await page.selectOption("#filter-promo", "buy5");
-  await page.waitForTimeout(300);
-  await page.fill("#filter-search", "");
-  await page.selectOption("#filter-promo", "");
-  await page.waitForTimeout(200);
-  await page.locator(".compare-check").first().check();
-  await page.locator(".compare-check").nth(3).check();
-  await page.waitForSelector(".compare-card", { timeout: 8000 });
-  await page.locator("#brands-tbody tr.row-brand").first().click();
-  await page.waitForSelector("#brand-drawer.is-open", { timeout: 8000 });
-  await page.screenshot({ path: `${outDir}/verify-${name}.png`, fullPage: true });
+
   await context.close();
 }
 
 const browser = await chromium.launch();
 try {
   await mkdir(outDir, { recursive: true });
-  await runViewport(browser, "desktop", { viewport: { width: 1280, height: 900 } });
-  await runViewport(browser, "mobile", devices["iPhone 13"]);
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1280, height: 900 } },
+    "compare"
+  );
+  await runViewport(browser, "mobile", devices["iPhone 13"], "compare");
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1280, height: 900 } },
+    "template"
+  );
+  await runViewport(browser, "mobile", devices["iPhone 13"], "template");
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
     process.exit(1);

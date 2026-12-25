@@ -6,16 +6,25 @@
 
 | 路徑 | 說明 |
 |------|------|
-| `data/brands.json` | 14 品牌完整菜單架構資料（唯一資料來源） |
-| `index.html` | 頁面骨架 |
+| `data/brands.json` | 14 品牌完整菜單架構資料（跨品牌比對用） |
+| `data/universal-template-spec.json` | 通用飲料菜單管理模板規格（8 模組、邊界案例、待確認清單） |
+| `index.html` | 頁面骨架（含雙頁籤：比對／模板規格） |
 | `styles.css` | 樣式 |
-| `app.js` | 讀取 JSON、指標、圖表、表格篩選、並排對照、品牌詳情 |
+| `app.js` | 讀取 brands、指標、圖表、表格篩選、並排對照、品牌詳情、頁籤切換 |
+| `template.js` | 讀取 universal-template-spec、模組展開、篩選與邊界案例區 |
 
 ## `data/brands.json` 資料結構
 
 - **頂層**：`generatedAt`、`brandCount`、`sourceImageCount`、`note`、`brands`（陣列，固定 14 筆）。
 - **每品牌**：`brandName`、`brandNameConfirmed`、`categories[]`（`name` / `itemCount` / `notes`）、`totalItems`、`sizes`、`priceRange`、`sugarOptions`、`iceAndTempOptions`、`toppingsAndCustomizations`、`combosAndPromos`、`iconsAndAnnotations`、`architecturalHighlights`、`pending`。
 - 圖面未印出或無法辨識的欄位保留原文並標「待確認」；前端以標籤顯示，**請勿在 JSON 中自行補造品項或價格**。
+
+## `data/universal-template-spec.json` 維護方式
+
+- **用途**：驅動頂部頁籤「通用菜單模板規格」——8 大模組欄位說明、規則優先順序、8 則邊界案例、全站待確認清單。
+- **來源**：僅依 14 品牌架構分析結果撰寫；**勿編造**品項、價格或品牌名（圖面未印名稱者維持「待確認」）。
+- **更新步驟**：修改 JSON 後以 `python3 -c "import json; json.load(open('data/universal-template-spec.json'))"` 驗證語法；本機靜態伺服器開啟頁面，切換至模板規格頁籤確認模組數與篩選是否正常。
+- **與 brands.json 關係**：兩檔獨立；比對頁仍只讀 `brands.json`，互不覆寫。
 
 ## 新增品牌（增量更新）
 
@@ -34,7 +43,16 @@ python3 -m http.server 8080
 
 ## UAT 檢查（非工程）
 
+**跨品牌架構比對**
+
 1. 首頁總覽顯示品牌數 14、品項總數與待確認數。
 2. 比較表搜尋「買五」可篩到相關促銷品牌。
 3. 勾選 2～4 個品牌，並排區塊出現對照卡片。
 4. 點任一品牌列，右側抽屜顯示分類橫條與待確認清單。
+
+**通用菜單模板規格**
+
+1. 頂部切換至「通用菜單模板規格」，可見規則優先順序三層卡片與 8 個模組。
+2. 勾選「只看必填」後，欄位列表只剩必填標籤。
+3. 搜尋「奶蓋」可找到相關欄位或邊界案例。
+4. 待確認區塊以琥珀色標籤列出尚未確認項目。

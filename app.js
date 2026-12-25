@@ -1325,8 +1325,75 @@
     }
   }
 
+  /** @type {boolean} */
+  let templateLoaded = false;
+
+  /**
+   * @param {"compare" | "template"} view
+   */
+  function switchView(view) {
+    const comparePanel = document.getElementById("view-compare");
+    const templatePanel = document.getElementById("view-template");
+    const tabCompare = document.getElementById("tab-compare");
+    const tabTemplate = document.getElementById("tab-template");
+    const pageTitle = document.getElementById("page-title");
+    const isCompare = view === "compare";
+
+    if (comparePanel) {
+      comparePanel.hidden = !isCompare;
+      comparePanel.classList.toggle("view-panel--active", isCompare);
+    }
+    if (templatePanel) {
+      templatePanel.hidden = isCompare;
+      templatePanel.classList.toggle("view-panel--active", !isCompare);
+    }
+    if (tabCompare) {
+      tabCompare.classList.toggle("view-tab--active", isCompare);
+      tabCompare.setAttribute("aria-selected", isCompare ? "true" : "false");
+    }
+    if (tabTemplate) {
+      tabTemplate.classList.toggle("view-tab--active", !isCompare);
+      tabTemplate.setAttribute("aria-selected", !isCompare ? "true" : "false");
+    }
+    if (pageTitle) {
+      pageTitle.textContent = isCompare
+        ? "跨品牌飲料菜單架構比對"
+        : "通用飲料菜單管理模板規格";
+    }
+    if (view === "template" && !templateLoaded) {
+      void ensureTemplateView();
+    }
+  }
+
+  function bindViewTabs() {
+    document.querySelectorAll(".view-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const view = btn.getAttribute("data-view");
+        if (view === "compare" || view === "template") {
+          switchView(view);
+        }
+      });
+    });
+  }
+
+  async function ensureTemplateView() {
+    const api = window.MenuTemplateView;
+    if (!api || templateLoaded) {
+      return;
+    }
+    try {
+      const data = await api.fetchTemplateSpec();
+      api.renderTemplateView(data);
+      templateLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "模板規格載入失敗";
+      showFatal(msg);
+    }
+  }
+
   async function load() {
     try {
+      bindViewTabs();
       const res = await fetch("data/brands.json", { cache: "no-store" });
       if (!res.ok) {
         throw new Error(
