@@ -1414,6 +1414,299 @@ body {
   margin-top: 0.5rem;
 }
 
+.guiji-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+}
+
+.guiji-summary-card {
+  padding: 1.1rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.guiji-summary-card--wide {
+  grid-column: 1 / -1;
+}
+
+.guiji-summary-card--muted {
+  background: #faf8f4;
+}
+
+.guiji-card-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.guiji-summary-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.guiji-commit-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.guiji-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.guiji-filter-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.guiji-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.guiji-filter-btn--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.guiji-toolbar-filters {
+  align-items: flex-end;
+}
+
+.guiji-compare-table {
+  min-width: 56rem;
+  font-size: 0.84rem;
+}
+
+.guiji-compare-table th,
+.guiji-compare-table td {
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.guiji-col-item {
+  min-width: 11rem;
+  max-width: 14rem;
+}
+
+.guiji-col-status {
+  min-width: 7rem;
+  white-space: nowrap;
+}
+
+.guiji-col-gap {
+  min-width: 12rem;
+}
+
+.guiji-row-id {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.guiji-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.guiji-badge--ok {
+  background: #e6f4ea;
+  color: #1e6b3a;
+  border: 1px solid #b8dfc4;
+}
+
+.guiji-badge--partial {
+  background: #fff8e6;
+  color: #8b6914;
+  border: 1px solid #f0e0a8;
+}
+
+.guiji-badge--missing {
+  background: #fceaea;
+  color: #8b2525;
+  border: 1px solid #e8b4b4;
+}
+
+.guiji-row--ok td,
+.guiji-row--ok th {
+  background: #fbfdfb;
+}
+
+.guiji-row--partial td,
+.guiji-row--partial th {
+  background: #fffdf8;
+}
+
+.guiji-row--missing td,
+.guiji-row--missing th {
+  background: #fffbfb;
+}
+
+.guiji-empty {
+  text-align: center;
+  color: var(--ink-muted);
+  padding: 1.5rem 1rem;
+}
+
+.guiji-cards {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.guiji-mobile-card {
+  padding: 1rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.guiji-mobile-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.guiji-mobile-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.guiji-mobile-dl {
+  margin: 0;
+}
+
+.guiji-mobile-dl dt {
+  margin: 0.65rem 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.guiji-mobile-dl dt:first-of-type {
+  margin-top: 0;
+}
+
+.guiji-mobile-dl dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.guiji-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guiji-step-card {
+  padding: 1.15rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.guiji-step-rank {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.guiji-step-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+}
+
+.guiji-step-detail {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.guiji-caveats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0.75rem;
+}
+
+.guiji-caveat-card {
+  padding: 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.guiji-caveat-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.guiji-caveat-list li {
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
+}
+
+.guiji-caveat-list li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .guiji-table-wrap {
+    display: none;
+  }
+
+  .guiji-cards {
+    display: flex;
+  }
+
+  .guiji-toolbar-filters {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .guiji-status-filters {
+    width: 100%;
+  }
+}
+
 .ds-pending-list {
   margin: 0.75rem 0 0;
   padding-left: 1.1rem;

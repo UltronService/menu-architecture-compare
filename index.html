@@ -58,6 +58,15 @@
           >
             菜單內容資料結構比對
           </button>
+          <button
+            type="button"
+            id="tab-guiji"
+            class="view-tab"
+            aria-selected="false"
+            data-view="guiji"
+          >
+            龜記後台對應比較
+          </button>
         </nav>
       </div>
     </header>
@@ -406,9 +415,109 @@
       </section>
     </main>
 
+    <main
+      id="view-guiji"
+      class="main view-panel"
+      hidden
+      aria-labelledby="guiji-heading"
+    >
+      <header class="template-hero visual-hero">
+        <h2 id="guiji-heading">龜記現有後台與 14 品牌通用菜單模板對應比較</h2>
+        <div id="guiji-meta" class="template-meta"></div>
+      </header>
+
+      <section class="template-section" aria-label="總覽">
+        <div id="guiji-overview"></div>
+      </section>
+
+      <section class="template-section" aria-label="對應比較表">
+        <div class="template-module-toolbar">
+          <div>
+            <h3 class="section-title">對應比較表</h3>
+            <p id="guiji-result-count" class="filter-hint"></p>
+          </div>
+          <div class="template-filters visual-filters guiji-toolbar-filters">
+            <div
+              id="guiji-filters"
+              class="guiji-status-filters"
+              role="group"
+              aria-label="對應狀態篩選"
+            >
+              <button
+                type="button"
+                class="guiji-filter-btn guiji-filter-btn--active"
+                data-guiji-status=""
+                aria-pressed="true"
+              >
+                全部
+              </button>
+              <button
+                type="button"
+                class="guiji-filter-btn"
+                data-guiji-status="✅ 已支援"
+                aria-pressed="false"
+              >
+                ✅ 已支援
+              </button>
+              <button
+                type="button"
+                class="guiji-filter-btn"
+                data-guiji-status="🟡 部分支援"
+                aria-pressed="false"
+              >
+                🟡 部分支援
+              </button>
+              <button
+                type="button"
+                class="guiji-filter-btn"
+                data-guiji-status="❌ 尚未支援"
+                aria-pressed="false"
+              >
+                ❌ 尚未支援
+              </button>
+            </div>
+            <label class="search-wrap">
+              <span class="sr-only">搜尋比較項目關鍵字</span>
+              <input
+                type="search"
+                id="guiji-search"
+                placeholder="搜尋模組、差異、關鍵字…"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        </div>
+        <div id="guiji-table-wrap" class="table-scroll guiji-table-wrap">
+          <table class="brands-table guiji-compare-table" id="guiji-compare-table">
+            <thead>
+              <tr>
+                <th scope="col" class="guiji-col-item">比較項目</th>
+                <th scope="col">龜記現有後台現況</th>
+                <th scope="col">14 品牌通用模板需求</th>
+                <th scope="col" class="guiji-col-status">對應狀態</th>
+                <th scope="col" class="guiji-col-gap">差異說明</th>
+              </tr>
+            </thead>
+            <tbody id="guiji-tbody"></tbody>
+          </table>
+        </div>
+        <div id="guiji-cards" class="guiji-cards" aria-label="比較項目（手機版）"></div>
+      </section>
+
+      <section class="template-section" aria-label="升級優先順序">
+        <h3 class="section-title">升級優先順序（5 步驟）</h3>
+        <div id="guiji-priorities"></div>
+      </section>
+
+      <section class="template-section" aria-label="備註與定位說明">
+        <h3 class="section-title">額外發現與相關 repo 說明</h3>
+        <div id="guiji-caveats"></div>
+      </section>
+    </main>
+
     <footer class="site-footer">
       <p>
-        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>
+        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>、<code>data/guiji-cms-comparison.json</code>
         · 靜態比對頁，不修改原始資料
       </p>
     </footer>
@@ -433,6 +542,7 @@
     <script src="template.js" defer></script>
     <script src="visual.js" defer></script>
     <script src="datastructure.js" defer></script>
+    <script src="guiji.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>
