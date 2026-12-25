@@ -1331,6 +1331,8 @@
   let visualLoaded = false;
   /** @type {boolean} */
   let dataStructureLoaded = false;
+  /** @type {boolean} */
+  let guijiLoaded = false;
 
   /** @type {Record<string, string>} */
   const VIEW_TITLES = {
@@ -1338,14 +1340,47 @@
     template: "通用飲料菜單管理模板規格",
     visual: "菜單視覺架構比對",
     datastructure: "菜單內容資料結構比對",
+    guiji: "龜記現有後台與通用模板對應比較",
+  };
+
+  /** @type {Record<string, string>} */
+  const VIEW_HASH = {
+    compare: "",
+    template: "template",
+    visual: "visual",
+    datastructure: "datastructure",
+    guiji: "guiji-compare",
+  };
+
+  /** @type {Record<string, "compare" | "template" | "visual" | "datastructure" | "guiji">} */
+  const HASH_VIEW = {
+    "": "compare",
+    compare: "compare",
+    template: "template",
+    visual: "visual",
+    datastructure: "datastructure",
+    "guiji-compare": "guiji",
   };
 
   /**
-   * @param {"compare" | "template" | "visual" | "datastructure"} view
+   * @returns {"compare" | "template" | "visual" | "datastructure" | "guiji"}
    */
-  function switchView(view) {
+  function getViewFromHash() {
+    const raw = location.hash.replace(/^#/, "").trim();
+    const mapped = HASH_VIEW[raw];
+    if (mapped) {
+      return mapped;
+    }
+    return "compare";
+  }
+
+  /**
+   * @param {"compare" | "template" | "visual" | "datastructure" | "guiji"} view
+   * @param {boolean} [updateHash]
+   */
+  function switchView(view, updateHash = true) {
     const pageTitle = document.getElementById("page-title");
-    const viewIds = ["compare", "template", "visual", "datastructure"];
+    const viewIds = ["compare", "template", "visual", "datastructure", "guiji"];
 
     viewIds.forEach((id) => {
       const panel = document.getElementById(`view-${id}`);
@@ -1373,6 +1408,16 @@
     if (view === "datastructure" && !dataStructureLoaded) {
       void ensureDataStructureView();
     }
+    if (view === "guiji" && !guijiLoaded) {
+      void ensureGuijiView();
+    }
+    if (updateHash) {
+      const hash = VIEW_HASH[view] ?? "";
+      const next = hash ? `#${hash}` : `${location.pathname}${location.search}`;
+      if (location.hash.replace(/^#/, "") !== hash) {
+        history.replaceState(null, "", hash ? `#${hash}` : next);
+      }
+    }
   }
 
   function bindViewTabs() {
@@ -1383,13 +1428,19 @@
           view === "compare" ||
           view === "template" ||
           view === "visual" ||
-          view === "datastructure"
+          view === "datastructure" ||
+          view === "guiji"
         ) {
           switchView(
-            /** @type {"compare" | "template" | "visual" | "datastructure"} */ (view)
+            /** @type {"compare" | "template" | "visual" | "datastructure" | "guiji"} */ (
+              view
+            )
           );
         }
       });
+    });
+    window.addEventListener("hashchange", () => {
+      switchView(getViewFromHash(), false);
     });
   }
 
@@ -1438,9 +1489,28 @@
     }
   }
 
+  async function ensureGuijiView() {
+    const api = window.MenuGuijiView;
+    if (!api || guijiLoaded) {
+      return;
+    }
+    try {
+      const data = await api.fetchGuijiComparison();
+      api.renderGuijiView(data);
+      guijiLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "龜記後台對應比較載入失敗";
+      showFatal(msg);
+    }
+  }
+
   async function load() {
     try {
       bindViewTabs();
+      const initialView = getViewFromHash();
+      if (initialView !== "compare") {
+        switchView(initialView, false);
+      }
       const res = await fetch("data/brands.json", { cache: "no-store" });
       if (!res.ok) {
         throw new Error(

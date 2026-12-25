@@ -14,6 +14,7 @@ async function assertJsonFiles() {
     "data/universal-template-spec.json",
     "data/visual-architecture.json",
     "data/data-structure-compare.json",
+    "data/guiji-cms-comparison.json",
   ];
   for (const rel of files) {
     const raw = await readFile(`${repoRoot}${rel}`, "utf8");
@@ -25,7 +26,7 @@ async function assertJsonFiles() {
  * @param {import('playwright').Browser} browser
  * @param {string} name
  * @param {import('playwright').BrowserContextOptions} options
- * @param {'compare' | 'template' | 'visual' | 'datastructure'} mode
+ * @param {'compare' | 'template' | 'visual' | 'datastructure' | 'guiji'} mode
  */
 async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
@@ -38,7 +39,15 @@ async function runViewport(browser, name, options, mode) {
   page.on("pageerror", (err) => {
     consoleErrors.push(`[${name}/${mode}] pageerror: ${err.message}`);
   });
-  const res = await page.goto(base, { waitUntil: "networkidle" });
+  const hashByMode = {
+    compare: "",
+    template: "template",
+    visual: "visual",
+    datastructure: "datastructure",
+    guiji: "guiji-compare",
+  };
+  const hash = hashByMode[mode] ? `#${hashByMode[mode]}` : "";
+  const res = await page.goto(`${base}${hash}`, { waitUntil: "networkidle" });
   if (!res || !res.ok()) {
     throw new Error(`${name}/${mode}: HTTP ${res?.status()}`);
   }
@@ -127,6 +136,55 @@ async function runViewport(browser, name, options, mode) {
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
     });
+  } else if (mode === "guiji") {
+    await page.waitForSelector("#view-guiji:not([hidden])", { timeout: 10000 });
+    await page.waitForSelector("#guiji-overview .guiji-summary-card", {
+      timeout: 15000,
+    });
+    await page.waitForSelector("#guiji-tbody tr.guiji-row", {
+      state: "attached",
+      timeout: 15000,
+    });
+    const rowCount = await page.locator("#guiji-tbody tr.guiji-row").count();
+    if (rowCount !== 14) {
+      throw new Error(`${name}: expected 14 comparison rows, got ${rowCount}`);
+    }
+    await page.locator('[data-guiji-status="❌ 尚未支援"]').click();
+    await page.waitForTimeout(250);
+    const missingRows = await page.locator("#guiji-tbody tr.guiji-row").count();
+    if (missingRows !== 1) {
+      throw new Error(`${name}: expected 1 missing row, got ${missingRows}`);
+    }
+    await page.locator('[data-guiji-status=""]').click();
+    await page.waitForTimeout(200);
+    await page.fill("#guiji-search", "發布");
+    await page.waitForTimeout(250);
+    await page.locator("#guiji-priorities .guiji-step-card").first().waitFor({
+      timeout: 8000,
+    });
+    const stepCount = await page.locator("#guiji-priorities .guiji-step-card").count();
+    if (stepCount !== 5) {
+      throw new Error(`${name}: expected 5 priority steps, got ${stepCount}`);
+    }
+    await page.click("#tab-compare");
+    await page.waitForSelector("#view-compare:not([hidden])", { timeout: 8000 });
+    await page.goto(`${base}#guiji-compare`, { waitUntil: "networkidle" });
+    if (name === "mobile") {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForSelector(".guiji-mobile-card", { timeout: 15000 });
+    } else {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.waitForSelector("#guiji-tbody tr.guiji-row", {
+        state: "visible",
+        timeout: 15000,
+      });
+    }
+    const shotName =
+      name === "desktop" ? "verify-guiji-desktop" : "verify-guiji-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
   } else {
     await page.click("#tab-datastructure");
     await page.waitForSelector("#view-datastructure:not([hidden])", {
@@ -200,6 +258,13 @@ try {
     "datastructure"
   );
   await runViewport(browser, "mobile", devices["iPhone 13"], "datastructure");
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1440, height: 900 } },
+    "guiji"
+  );
+  await runViewport(browser, "mobile", devices["iPhone 13"], "guiji");
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
     process.exit(1);
