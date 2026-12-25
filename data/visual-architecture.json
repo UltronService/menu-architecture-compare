@@ -1,0 +1,754 @@
+{
+  "generatedAt": "2026-12-25 Asia/Taipei",
+  "topic": "菜單視覺架構",
+  "sourceImageCount": 16,
+  "brandCount": 14,
+  "note": "只依據負責人提供的 16 張原始菜單圖片。看不清或未印出的品牌名標為待確認。CITY MILK 是獨立木瓜牛奶品牌。",
+  "analysisDimensions": [
+    "版面方向與網格結構",
+    "配色與視覺風格",
+    "圖片與視覺焦點",
+    "分類標題與品項價格排版",
+    "甜度／冰量／加料與圖示的視覺呈現",
+    "視覺架構類型歸納"
+  ],
+  "archetypes": [
+    {
+      "id": "A",
+      "name": "高密度多欄速查型",
+      "brands": [
+        "茶の魔手",
+        "鮮茶道 Presotea"
+      ],
+      "coreFeatures": [
+        "橫式單頁或雙頁，4 到 6 欄並排。",
+        "以純文字清單為主，幾乎不用實拍圖。",
+        "分類標題用色塊橫條或粗底線區隔。",
+        "資訊密度高，一頁放很多品項。"
+      ],
+      "pros": [
+        "一頁就能看到大部分品項。",
+        "價格對照快。",
+        "改價或加品項容易。"
+      ],
+      "cons": [
+        "字小，遠距離不易閱讀。",
+        "品牌形象感較弱。",
+        "新品不易被看見。"
+      ],
+      "digitalMenuTakeaways": [
+        "適合做電子菜單的「全部品項」頁。",
+        "分類標題色塊可做成可點選的分類導覽。",
+        "電子看板要放大字級，並分頁輪播。"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "品牌形象側欄＋實拍導購型",
+      "brands": [
+        "八曜和茶",
+        "序",
+        "迷客夏",
+        "麻古茶坊"
+      ],
+      "coreFeatures": [
+        "橫式單頁。",
+        "左側或側邊有獨立品牌區或實拍圖區。",
+        "右側是文字品項清單。",
+        "用實拍飲品照或品牌色塊建立第一印象。"
+      ],
+      "pros": [
+        "品牌辨識度高。",
+        "實拍圖能引導顧客點推薦品。",
+        "文字區仍能放完整價目。"
+      ],
+      "cons": [
+        "側欄佔空間，品項區變窄。",
+        "照片更新成本較高。"
+      ],
+      "digitalMenuTakeaways": [
+        "電子看板可把側欄做成動態主打影片或輪播。",
+        "側欄適合放季節限定與得獎資訊。",
+        "品項區維持固定欄位，方便後台更新。"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "極簡留白文青型",
+      "brands": [
+        "得正",
+        "龜記",
+        "待確認（酪梨奶蓋／玉露青茶）"
+      ],
+      "coreFeatures": [
+        "白底或近白底，留白多。",
+        "分類標題用細線、底線或英文小標。",
+        "不用實拍圖，靠字體與少量圖示傳達。",
+        "雙語品名常見。"
+      ],
+      "pros": [
+        "畫面乾淨，閱讀不累。",
+        "質感高，符合精品定位。",
+        "品項限制說明容易放在品名旁。"
+      ],
+      "cons": [
+        "缺少視覺焦點。",
+        "促銷與推薦不夠醒目。"
+      ],
+      "digitalMenuTakeaways": [
+        "適合高單價或精品茶飲的電子菜單。",
+        "電子看板可用大字與細線維持質感。",
+        "限制說明（如最低糖度）可用小字或圖示放在品名旁。"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "插畫與活潑機能型",
+      "brands": [
+        "CoCo都可",
+        "清心福全",
+        "50嵐",
+        "CITY MILK"
+      ],
+      "coreFeatures": [
+        "品牌色鮮明，例如橘、黃、藍、珊瑚橘。",
+        "有吉祥物、聯名插畫、杯型插畫或緞帶標題。",
+        "甜度、冰量、加料常用插畫或圖示呈現。",
+        "分類標題常用色塊、膠囊或緞帶。"
+      ],
+      "pros": [
+        "親切、有記憶點。",
+        "客製選項用圖說明，容易理解。",
+        "適合家庭與年輕客群。"
+      ],
+      "cons": [
+        "裝飾多，資訊區容易被壓縮。",
+        "風格不一致時容易顯得雜亂。"
+      ],
+      "digitalMenuTakeaways": [
+        "電子菜單可用插畫做甜度與冰量選擇按鈕。",
+        "吉祥物或聯名圖適合放在待機畫面。",
+        "加料圖示可直接變成加購按鈕。"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "大字三欄清爽型",
+      "brands": [
+        "待確認（圖面有 UG 奶茶）"
+      ],
+      "coreFeatures": [
+        "淺灰綠底，三欄大字排版。",
+        "品名字級大，行距寬。",
+        "沒有實拍圖，也沒有裝飾框。",
+        "規格用黑色圓點標 M／L。"
+      ],
+      "pros": [
+        "遠距離也看得清楚。",
+        "品項少時閱讀很快。",
+        "限制條件用分類副標直接說明。"
+      ],
+      "cons": [
+        "品項一多就放不下。",
+        "品牌標誌不明顯。"
+      ],
+      "digitalMenuTakeaways": [
+        "適合遠距離電子看板。",
+        "品項少的品牌可用大字提升可讀性。",
+        "分類副標可直接寫冷熱或加料限制。"
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "brandName": "CoCo都可",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b142ca2933acff3d45c5c3284ab6e77f02598dc12708a9f32ea613022694cb0b.jpg"
+      ],
+      "archetypeId": "D",
+      "layout": {
+        "orientation": "直式",
+        "pages": 1,
+        "columns": "上方兩欄品項區",
+        "topBanner": "無獨立頂部橫幅；品牌標誌放在底部",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "有深咖啡色底部資訊列",
+        "storeStampArea": "有；左下白色框內是藍色手寫風門市資訊「延平店」"
+      },
+      "colorAndStyle": {
+        "background": "米白色",
+        "primaryColor": "咖啡色、橘色",
+        "accentColor": "橘色（吉祥物與加料框）、藍色（鮮奶圖示）",
+        "density": "適中",
+        "style": "親切連鎖風，帶手寫門市資訊"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "有橘色吉祥物從底部資訊列探出",
+        "textOnly": "品項區為純文字"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "咖啡色或橄欖綠粗體標題，下方一條細底線，標題旁有大拇指圖示",
+        "priceAlignment": "價格欄靠右對齊，分類標題列標 M 中杯／L 大杯；咖啡標 14 oz／L",
+        "rowStyle": "白底，無斑馬紋，無點線引導"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "未呈現甜度與冰量表",
+        "toppingArea": "右下橘色圓角框「加好加滿加料區：+10元」",
+        "iconStyle": "簡約彩色小圖示：橘色大拇指代表熱賣推薦，藍色圖示代表鮮奶，另有可做熱飲圖示"
+      },
+      "distinctiveFeatures": "直式兩欄，底部深咖啡色資訊列放門市手寫資訊、兩個 QR Code 與吉祥物。加料區用橘色圓角框獨立標示。"
+    },
+    {
+      "brandName": "茶の魔手",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "61964034c2ea303c3122035da7a81aa8649f751b81dc325fc5259ef52d7e479d.jpg"
+      ],
+      "archetypeId": "A",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "約 6 欄",
+        "topBanner": "有洋紅色頂部橫幅，放品牌標誌、英文名與買五送一說明",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "無獨立底部列；右下角放加料、糖量與冰量區",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "洋紅／莓紅色",
+        "accentColor": "粉紅色列底、藍色小圖示、糖量粉紅與冰量青色區塊",
+        "density": "高密度滿版",
+        "style": "大量品項的速查價目表"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "是"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "洋紅色滿版色塊橫條，白字分類名，右側標中／大",
+        "priceAlignment": "中／大兩欄價格靠右對齊",
+        "rowStyle": "粉紅與白色交替的斑馬紋列"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "右下兩個直式色塊：糖量為粉紅色漸層，冰量為青色漸層，各列選項文字",
+        "toppingArea": "右側「加料專區」清單，列加料名稱與每份價格",
+        "iconStyle": "藍色小圖示標示部分品項；意義待確認"
+      },
+      "distinctiveFeatures": "約 6 欄洋紅標題條加粉紅斑馬紋，是 14 個品牌中最密集的價目表。右下用粉紅與青色漸層直條呈現糖量與冰量。"
+    },
+    {
+      "brandName": "八曜和茶",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "76bb09e64c5e42813d9317105ef3cefb78f2da543a5ed63e8acdd3a03dcd1124.jpg"
+      ],
+      "archetypeId": "B",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "左側 1 欄茶品編號形象區，右側約 3 欄品項區",
+        "topBanner": "無獨立橫幅；左側上方大標題「認識八曜專屬茶品編號」",
+        "sideBrandPanel": "有；左側介紹茶品編號，搭配茶葉與飲品照片",
+        "bottomInfoBar": "有；底部放蜜漬白玉加價、甜度、冰量與 QR Code",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "黑色文字",
+        "accentColor": "各茶品編號的代表色，例如綠、橘、紅、黃",
+        "density": "適中偏高",
+        "style": "茶品編號圖鑑風，資訊圖表感強"
+      },
+      "imagery": {
+        "productPhotos": "有；左側有飲品實拍照",
+        "rankingWall": "無",
+        "ingredientCloseup": "有；左側有茶葉與茶湯特寫",
+        "mascotOrCollab": "無",
+        "textOnly": "否"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "黑色粗體大標題，部分標題旁有小圓標或說明",
+        "priceAlignment": "價格靠右；厚奶茶與鮮乳定製有茶乳／乳茶兩欄",
+        "rowStyle": "分類之間用虛線分隔"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "底部橫向呈現：甜度用由淺到深的灰階分段條，冰量用杯子圖示",
+        "toppingArea": "底部左側以圖示加文字呈現蜜漬白玉 +10 元",
+        "iconStyle": "彩色小圓標與文字標籤，例如推薦、無咖啡因"
+      },
+      "distinctiveFeatures": "左側是茶品編號圖鑑，用茶葉特寫與飲品照介紹 8YO、307、308、406、505。右側用品項清單，並以茶品編號小標對應。"
+    },
+    {
+      "brandName": "得正",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "9a06f6ea4868aed8f509b63ad3484f2a1389c8fe69595bc0fde58ee43bd94687.jpg"
+      ],
+      "archetypeId": "C",
+      "layout": {
+        "orientation": "直式",
+        "pages": 1,
+        "columns": "兩欄",
+        "topBanner": "無橫幅；上方置中放品牌標誌與 OOLONG TEA PROJECT",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "底部一列圖例說明",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "深藍色",
+        "accentColor": "淺褐色 M／L 欄標、粉紅葉片推薦圖示",
+        "density": "極簡留白",
+        "style": "極簡文青風，雙語"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "是"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "深藍色英文分類名，例如 Original TEA、Classic MILK TEA",
+        "priceAlignment": "M／L 兩欄價格靠右對齊",
+        "rowStyle": "每個分類左側有一條細直藍線；品名下方有英文小字"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "未呈現甜度與冰量表",
+        "toppingArea": "右下「+ PLUS」文字列出加料與 +10",
+        "iconStyle": "簡約小圖示；底部圖例說明奶蓋固定少冰、茶師推薦、中杯、大杯、可調整為熱飲"
+      },
+      "distinctiveFeatures": "直式大量留白，置中藍色品牌標誌。分類用英文藍字，品項左側有細直藍線，品名附英文。"
+    },
+    {
+      "brandName": "清心福全",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "a706fe87983d9f541c44dab06f243065fbb4e36f320d275a90f50c8d894b0730.avif"
+      ],
+      "archetypeId": "D",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "上方多張直式白色卡片並排，右側另有一疊卡片",
+        "topBanner": "無獨立橫幅；卡片直接從頂部開始",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "有；底部藍色到橘色漸層區，放飲品照片、加料、冰熱與糖量說明",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "珊瑚橘到淺藍的漸層底",
+        "primaryColor": "珊瑚橘、淺藍",
+        "accentColor": "紅色愛心、藍色與粉色分類膠囊",
+        "density": "高密度",
+        "style": "聯名插畫活潑風"
+      },
+      "imagery": {
+        "productPhotos": "有；左下兩杯飲品實拍照",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "有；貓貓蟲咖波聯名插畫",
+        "textOnly": "否"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "白色圓角卡片頂端放藍色或粉色膠囊分類標籤，右側有 M／L 小圓標",
+        "priceAlignment": "M／L 兩欄價格靠右對齊",
+        "rowStyle": "卡片內白底清單，品名前有紅色愛心推薦標記"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "底部用杯子插畫表示冰熱溫度；糖量用文字與括號百分比列出",
+        "toppingArea": "底部一排彩色加料小圖示，每項附名稱",
+        "iconStyle": "彩色實物風加料圖示，雙語註記"
+      },
+      "distinctiveFeatures": "珊瑚橘漸層底上排列白色圓角卡片，每張卡片是一個分類。底部有飲品實拍照與貓貓蟲咖波聯名插畫。"
+    },
+    {
+      "brandName": "50嵐",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "3aa7167d7fcd72409e61d84ceae0218ab7aeb772bb3c68d35cf39d4f2affb678.jpg"
+      ],
+      "archetypeId": "D",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "中段 4 欄；右欄上下分成找新鮮與找冰淇淋",
+        "topBanner": "有黃色頂部橫幅，放品牌標誌、標語與 5 杯 TOP1 插畫",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "有；藍色底部列放糖量、冰量色階條與加料圖示",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "黃色、藍色",
+        "accentColor": "紅色推薦圓點、藍色分類圖示",
+        "density": "適中偏高",
+        "style": "明亮連鎖機能風，雙語"
+      },
+      "imagery": {
+        "productPhotos": "無實拍照；頂部有杯型插畫",
+        "rankingWall": "有；頂部 5 杯 TOP1 插畫",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "否"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "藍色分類名搭配藍色線條小圖示，旁有英文名，右側標 M／L",
+        "priceAlignment": "品名與價格之間有點線引導，M／L 兩欄價格靠右",
+        "rowStyle": "白底，品名下方有英文小字"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "底部藍色區用橫向漸層色階條表示糖量與冰量",
+        "toppingArea": "底部右側四個圓形加料圖示",
+        "iconStyle": "藍色線條圖示，紅色圓點標推薦"
+      },
+      "distinctiveFeatures": "黃色頂部橫幅放 5 杯 TOP1 插畫。藍色底部列用漸層色階條呈現糖量與冰量。"
+    },
+    {
+      "brandName": "待確認（圖面有 UG 奶茶）",
+      "brandNameConfirmed": false,
+      "sourceFiles": [
+        "026fb02ee123ce1d321f0214280d784f0d125fe93c9a1dcaa722dbb1c615ab03.jpg"
+      ],
+      "archetypeId": "E",
+      "layout": {
+        "orientation": "橫式（接近方形）",
+        "pages": 1,
+        "columns": "3 欄",
+        "topBanner": "無；右上角標版本 2026.08.25 V1版",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "左下 +PLUS 加料框，底部一列圖例",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "淺灰綠色",
+        "primaryColor": "黑色大字",
+        "accentColor": "深綠色圖示與 +PLUS 框",
+        "density": "適中，字級大",
+        "style": "大字清爽風"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "分類標題旁有小乳牛插畫",
+        "textOnly": "大致是純文字"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "黑色粗體大字分類名，右側接小字副標，例如「皆可熱飲」",
+        "priceAlignment": "價格靠右；M／L 用黑色圓點字母標在價格上方",
+        "rowStyle": "無框線，靠行距分隔"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "未呈現完整甜度與冰量表；部分品項旁寫最低糖度或固定冰量",
+        "toppingArea": "左下深綠色 +PLUS 方塊搭配加料清單",
+        "iconStyle": "綠色星星代表推薦飲品，綠色雪花代表只提供冷飲"
+      },
+      "distinctiveFeatures": "淺灰綠底配三欄大字，遠看清楚。分類副標直接寫冷熱或加料限制，圖面未印完整品牌名。"
+    },
+    {
+      "brandName": "CITY MILK",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "43a9989ab3c9ab830c3e8bc1c2e12e037487e48c504597befcb30598589332bf.jpg"
+      ],
+      "archetypeId": "D",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "左側品項約 3 欄，右側 1 欄糖量、冰量與品牌文字",
+        "topBanner": "頂部置中 MENU 標題，周圍有線條插畫；右上標 SEP.2026",
+        "sideBrandPanel": "右側資訊欄可視為糖冰與品牌說明區",
+        "bottomInfoBar": "無獨立底部列",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "米白色，帶淡色橫線",
+        "primaryColor": "深藍色",
+        "accentColor": "橘色糖量杯、藍色冰量杯、紅色小標",
+        "density": "適中",
+        "style": "復古手繪招牌風"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "有線條插畫裝飾與牛奶潑濺圖形；另有升級品照片小圖",
+        "textOnly": "大致是文字加插畫"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "深藍色緞帶旗幟分類標題，白字",
+        "priceAlignment": "單一價格靠右對齊",
+        "rowStyle": "品名下方有橘色小字說明原料或比例"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "右側用兩杯手繪杯型插畫表示糖量與冰量，杯內分層標示",
+        "toppingArea": "未見獨立加料價目；有奶類品項 +25 元升級說明",
+        "iconStyle": "藍色大拇指推薦圖示、手繪杯型圖"
+      },
+      "distinctiveFeatures": "獨立木瓜牛奶品牌。深藍色緞帶分類標題，右側用手繪杯型插畫分層表示糖量與冰量。"
+    },
+    {
+      "brandName": "序",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "ea13d07528036f73c629c9025f9a44507cbdc5e65f9dc9b9b60733c07d500666.jpg"
+      ],
+      "archetypeId": "B",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "左側約 1/4 為人氣推薦區，右側品項約 3 欄",
+        "topBanner": "無獨立橫幅",
+        "sideBrandPanel": "有；左側深咖啡色區放品牌名與 TOP 推薦",
+        "bottomInfoBar": "有；底部橫幅放得獎資訊與推薦品照片",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "右側白色，左側深咖啡色",
+        "primaryColor": "深咖啡色",
+        "accentColor": "灰色分類標題條、紅色推薦點",
+        "density": "適中偏高",
+        "style": "精品茶飲形象風"
+      },
+      "imagery": {
+        "productPhotos": "有；左側 9 張圓形裁切飲品照，左下大張甜點照，底部推薦品照",
+        "rankingWall": "有；#1 到 #9 人氣推薦",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "否"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "淺灰色橫條分類標題",
+        "priceAlignment": "價格靠右；部分品項標 L 或 M，並有熱飲價格欄",
+        "rowStyle": "品名下方有小字風味說明"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "右側中段用橫向漸層條表示糖量與冰量",
+        "toppingArea": "右側列出加料與加價",
+        "iconStyle": "簡約小圖示與紅色推薦點"
+      },
+      "distinctiveFeatures": "左側深咖啡色人氣推薦牆，排列 #1 到 #9 圓形飲品照。右側文字列出品項與風味說明，底部有得獎橫幅。"
+    },
+    {
+      "brandName": "迷客夏",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b717ba402eebb288c5f5b947923aec26f38ec63287a3088b47e2170c292cd75f.jpg"
+      ],
+      "archetypeId": "B",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "左側約 1/4 為品牌與實拍區，右側品項約 3 欄",
+        "topBanner": "無獨立橫幅",
+        "sideBrandPanel": "有；左側放品牌標誌、冬季推薦 TOP 01 與飲品照片",
+        "bottomInfoBar": "無獨立底部列；右下有日期 2026-11-11",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "米白色",
+        "primaryColor": "橄欖綠",
+        "accentColor": "淺綠色糖冰條、藍色雪花限定圖示",
+        "density": "適中",
+        "style": "清新自然風"
+      },
+      "imagery": {
+        "productPhotos": "有；左側一張大杯飲品照與四張小杯飲品照",
+        "rankingWall": "有；左側「冬季推薦 TOP 01」",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "否"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "橄欖綠分類名，下方細底線，右側標 M／L 或 L",
+        "priceAlignment": "M／L 兩欄價格靠右對齊",
+        "rowStyle": "白底清單，部分品名前有小皇冠圖示"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "右下用淺綠色橫向分段條表示糖量與冰量",
+        "toppingArea": "右下 PLUS+ 文字列出加料與加價",
+        "iconStyle": "簡約小圖示：皇冠、雪花、無咖啡因符號"
+      },
+      "distinctiveFeatures": "左側品牌欄放冬季推薦 TOP 01 大杯實拍照與四張小品項照。右側用橄欖綠分類名與細底線排列品項。"
+    },
+    {
+      "brandName": "龜記",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "9ec0e3bcb534f3db77c7b7c74e99167234a0fc4f313a3422418b291b333fa641.jpg"
+      ],
+      "archetypeId": "C",
+      "layout": {
+        "orientation": "直式長條",
+        "pages": 1,
+        "columns": "兩欄",
+        "topBanner": "無；頂部未見大型品牌標誌",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "底部放客製調整、加料、糖度、冰量、圖例與 QR Code",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "黑色文字",
+        "accentColor": "綠色分類註記、藍色冷飲點、紅色熱飲點",
+        "density": "極簡留白",
+        "style": "極簡機能風"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "客製調整區有燕麥奶與純蜜的小品牌圖示",
+        "textOnly": "是"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "黑色粗體分類名，下方細底線；右側綠色小字寫客製調整限制",
+        "priceAlignment": "單一價格靠右；價格前有直排的藍色與紅色小點",
+        "rowStyle": "白底，無斑馬紋"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "底部用由淺到深的灰階橫條表示糖度與冰量",
+        "toppingArea": "底部「客製調整」與「加料」兩個淺灰底區塊",
+        "iconStyle": "簡約圖示：大拇指推薦、禁止符號、灰色含糖方塊；底部圖例說明"
+      },
+      "distinctiveFeatures": "直式長條兩欄，價格前用藍點與紅點表示冷飲與熱飲。分類標題右側用綠字寫客製限制，底部用灰階條呈現糖度與冰量。"
+    },
+    {
+      "brandName": "待確認（酪梨奶蓋／玉露青茶）",
+      "brandNameConfirmed": false,
+      "sourceFiles": [
+        "66cb4e965276d6d56d5690b2c5236ea0556b295cea4c0a7a5d0df7de5bff1632.jpg",
+        "f9e561a74a90e9b7c380df50aff8cc3a60e3c618c829bb7626d13031a7f1f305.jpg"
+      ],
+      "archetypeId": "C",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 2,
+        "columns": "每頁兩欄",
+        "topBanner": "無",
+        "sideBrandPanel": "無",
+        "bottomInfoBar": "第 2 頁底部一列圖例",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "黑色",
+        "accentColor": "紅色 NEW 標、橘色限制說明文字、灰色圖示",
+        "density": "適中，留白多",
+        "style": "極簡雙語風"
+      },
+      "imagery": {
+        "productPhotos": "無",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "是"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "黑色粗體分類名，下方粗黑底線，底線右端標 L 或 M L",
+        "priceAlignment": "價格靠右，價格前有 $ 符號",
+        "rowStyle": "品名下方有英文小字；部分品名後接橘色括號說明"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "未呈現甜度與冰量表",
+        "toppingArea": "第 1 頁右下「加料 Toppings」區，用直線分成兩欄列出加料與加價",
+        "iconStyle": "灰色小圖示：雲朵推薦、雪花僅冷飲、鮮奶；第 2 頁底部圖例說明"
+      },
+      "distinctiveFeatures": "兩頁橫式，每頁兩欄。分類用粗黑底線，品名附英文，價格前有 $。圖面未印品牌名。"
+    },
+    {
+      "brandName": "麻古茶坊",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "229af2960adf05bcfe99fba85037d6c2bd4b3ae335f7a13737023a84b048e00f.jpg"
+      ],
+      "archetypeId": "B",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 1,
+        "columns": "左側紅色品牌欄，右側品項卡片約 4 欄",
+        "topBanner": "無獨立橫幅",
+        "sideBrandPanel": "有；左側紅色直欄放品牌標誌、買 5 送 1、回購瓶折 10 元、QR Code 與杯身線條圖",
+        "bottomInfoBar": "無獨立底部列",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色",
+        "primaryColor": "紅色",
+        "accentColor": "灰色卡片標題、紅色小圖示",
+        "density": "適中偏高",
+        "style": "品牌色強烈的卡片式價目表"
+      },
+      "imagery": {
+        "productPhotos": "無實拍照",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "左側有白色線條杯身插畫",
+        "textOnly": "大致是文字加插畫"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "灰色圓角卡片頂部標題，中文旁有英文，部分卡片有紅色線條小插圖",
+        "priceAlignment": "卡片內價格靠右；規格欄依分類標示，例如 M／L 或 L／瓶",
+        "rowStyle": "每個分類是一張白色圓角卡片"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "右下用紅色線條杯型圖示表示冰量與糖量",
+        "toppingArea": "右側「加料口感 TOPPINGS」卡片，依 +10、+20、+35 分組",
+        "iconStyle": "紅色圓點與簡約線條圖示"
+      },
+      "distinctiveFeatures": "左側整條紅色品牌欄，放買 5 送 1、回購優惠與 QR Code。右側每個分類是一張灰色標題的圓角卡片。"
+    },
+    {
+      "brandName": "鮮茶道 Presotea",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b61596ebd9b0a69e9addcd88087f2f761c76c4bc7a2bc6454a606905a4c80425.jpg",
+        "59bb4368ac86f4e5abc6b83c9880caa3cec372c2ed0ff6d9806d72d642d28258.jpg"
+      ],
+      "archetypeId": "A",
+      "layout": {
+        "orientation": "橫式",
+        "pages": 2,
+        "columns": "第 1 頁約 4 欄；第 2 頁品項約 3 欄，右側另有促銷欄",
+        "topBanner": "無",
+        "sideBrandPanel": "第 2 頁右側促銷欄以直線分隔",
+        "bottomInfoBar": "無獨立底部列",
+        "storeStampArea": "無"
+      },
+      "colorAndStyle": {
+        "background": "白色，帶很淡的灰色紋理",
+        "primaryColor": "黑色",
+        "accentColor": "少量彩色小圖示、金色或紅色推薦符號",
+        "density": "適中偏高",
+        "style": "簡潔文字價目表，雙語"
+      },
+      "imagery": {
+        "productPhotos": "有；第 1 頁右下兩杯飲品實拍照",
+        "rankingWall": "無",
+        "ingredientCloseup": "無",
+        "mascotOrCollab": "無",
+        "textOnly": "大致是純文字"
+      },
+      "categoryAndPrice": {
+        "categoryTitleStyle": "黑色粗體大字分類名，下方粗底線，底線右端標 L／瓶",
+        "priceAlignment": "L／瓶兩欄價格靠右對齊",
+        "rowStyle": "品名下方有英文小字"
+      },
+      "optionsAndIcons": {
+        "sugarIceDisplay": "未呈現甜度與冰量表",
+        "toppingArea": "未呈現加料價格",
+        "iconStyle": "簡約小圖示；第 2 頁右下圖例說明熱銷推薦與可提供溫熱飲"
+      },
+      "distinctiveFeatures": "兩頁橫式文字價目表，分類用粗黑底線並標 L／瓶。第 2 頁右側獨立促銷欄列出買 5 送 1、買 10 送 1 與回購瓶優惠。"
+    }
+  ]
+}
