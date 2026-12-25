@@ -1,0 +1,1328 @@
+{
+  "generatedAt": "2026-12-25 Asia/Taipei",
+  "sourceImageCount": 16,
+  "brandCount": 14,
+  "note": "只依據負責人提供的圖片。看不清或未印出的欄位標為待確認。",
+  "brands": [
+    {
+      "brandName": "CoCo都可",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b142ca2933acff3d45c5c3284ab6e77f02598dc12708a9f32ea613022694cb0b.jpg"
+      ],
+      "menuVersionOrStore": "延平店（台北市大同區延平北路三段38號，電話 2595-5793）",
+      "categories": [
+        {
+          "name": "職人金獎咖啡",
+          "itemCount": 9,
+          "notes": "標示 14oz / L 大杯；多數品項只有單一價格"
+        },
+        {
+          "name": "經典純茶",
+          "itemCount": 7,
+          "notes": "M 中杯 / L 大杯"
+        },
+        {
+          "name": "激推水果茶",
+          "itemCount": 7,
+          "notes": "M / L；部分單一規格"
+        },
+        {
+          "name": "經典果粒茶",
+          "itemCount": 3,
+          "notes": "只有 L 大杯"
+        },
+        {
+          "name": "就愛喝奶茶",
+          "itemCount": 12,
+          "notes": "M / L；部分單一規格"
+        }
+      ],
+      "totalItems": 38,
+      "sizes": {
+        "system": "依分類不同",
+        "detail": "多數 M 中杯 / L 大杯；咖啡標 14oz 與 L；果粒茶只有 L；部分品項只有一個價格"
+      },
+      "priceRange": {
+        "min": 35,
+        "max": 85,
+        "presentation": "分類標題下列 M/L 兩欄價格；單一規格品項只印一個價格"
+      },
+      "sugarOptions": "圖面未列出甜度選項，待確認",
+      "iceAndTempOptions": "圖面未列出冰量選項，待確認",
+      "toppingsAndCustomizations": {
+        "list": [
+          "珍珠",
+          "粉角",
+          "布丁",
+          "仙草",
+          "紫香茶凍",
+          "椰果"
+        ],
+        "pricing": "加好加滿加料區：+10元",
+        "rules": [
+          "圖例：標示為可做熱飲、標示為熱賣推薦、標示為使用鮮奶"
+        ]
+      },
+      "combosAndPromos": [
+        "線上點單更優惠（QR）",
+        "加盟諮詢專線"
+      ],
+      "iconsAndAnnotations": [
+        "熱賣推薦",
+        "可做熱飲",
+        "標示為使用鮮奶",
+        "無咖啡因文字註記（如日式焙茶、蕎麥冬瓜露）",
+        "外送飲料不折價、圖片僅供參考"
+      ],
+      "architecturalHighlights": [
+        "分類依飲品類型分欄，規格欄位隨分類改變",
+        "用圖示區分熱飲、推薦與鮮奶",
+        "門市資訊與線上點單放在底部"
+      ],
+      "pending": [
+        "甜度與冰量選項未印在圖上"
+      ]
+    },
+    {
+      "brandName": "茶の魔手",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "61964034c2ea303c3122035da7a81aa8649f751b81dc325fc5259ef52d7e479d.jpg"
+      ],
+      "menuVersionOrStore": "圖面未標版本或門市",
+      "categories": [
+        {
+          "name": "台灣茗茶",
+          "itemCount": 8,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "伯爵紅茶",
+          "itemCount": 19,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "冰菓系列",
+          "itemCount": 3,
+          "notes": "只有大杯 70"
+        },
+        {
+          "name": "台灣綻紅",
+          "itemCount": 17,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "新鮮現榨",
+          "itemCount": 9,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "台灣純綠",
+          "itemCount": 19,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "頂級生乳拿鐵",
+          "itemCount": 3,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "魔力麥麥系列",
+          "itemCount": 2,
+          "notes": "單一價格"
+        },
+        {
+          "name": "調和風味",
+          "itemCount": 5,
+          "notes": "果茶；中 / 大"
+        },
+        {
+          "name": "台灣青茶",
+          "itemCount": 19,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "咖啡",
+          "itemCount": 3,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "冬季限定",
+          "itemCount": 2,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "點心厚片",
+          "itemCount": 7,
+          "notes": "單一價格 30"
+        },
+        {
+          "name": "台灣烏龍",
+          "itemCount": 16,
+          "notes": "中 / 大"
+        },
+        {
+          "name": "經典風味",
+          "itemCount": 23,
+          "notes": "中 / 大；部分單一規格"
+        },
+        {
+          "name": "陳年普洱",
+          "itemCount": 10,
+          "notes": "中 / 大"
+        }
+      ],
+      "totalItems": 165,
+      "totalItemsNote": "含點心厚片 7 項；飲品 158 項",
+      "sizes": {
+        "system": "中 / 大",
+        "detail": "多數分類用中、大兩欄；冰菓系列只有大杯；點心厚片單一規格"
+      },
+      "priceRange": {
+        "min": 25,
+        "max": 100,
+        "presentation": "每列右側中、大兩欄價格；缺少的規格以「-」表示"
+      },
+      "sugarOptions": "正常、少糖、半糖、微糖、二分、一分、無糖",
+      "iceAndTempOptions": "正常、少冰、微冰、去冰、常溫、熱飲",
+      "toppingsAndCustomizations": {
+        "list": [
+          "白梅",
+          "脆梅果",
+          "波霸",
+          "珍珠",
+          "QQ",
+          "椰果",
+          "蜂蜜",
+          "冬瓜",
+          "梅子凍",
+          "仙草凍",
+          "藍莓凍",
+          "咖啡凍",
+          "寒天珍珠",
+          "膳食珍珠",
+          "紅豆",
+          "檸檬汁",
+          "布丁",
+          "超級益多",
+          "蘆薈"
+        ],
+        "pricing": "三階：10元、15元、20元、25元",
+        "rules": [
+          "口味可選：原味/紅/伯爵/翡翠/烏龍/烏龍青/烏龍/蕎麥/普洱",
+          "冬季限定註明桂圓紅棗外，其他使用熱飲專用杯",
+          "調和風味註明蔬果汁未達10%"
+        ]
+      },
+      "combosAndPromos": [
+        "全品項優惠・買五送一（部分飲品除外）"
+      ],
+      "iconsAndAnnotations": [
+        "藍色圖示標示部分品項",
+        "糖量與冰量表",
+        "加料專區",
+        "個人喜好、先告知服務人員，以方便作業、謝謝"
+      ],
+      "architecturalHighlights": [
+        "品項數量最多，以茶種細分十多個分類",
+        "加料有 10/15/20/25 元多階",
+        "甜度細到一分、二分"
+      ],
+      "pending": [
+        "藍色圖示的確切意義未在圖上說明"
+      ]
+    },
+    {
+      "brandName": "八曜和茶",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "76bb09e64c5e42813d9317105ef3cefb78f2da543a5ed63e8acdd3a03dcd1124.jpg"
+      ],
+      "menuVersionOrStore": "圖面未標版本或門市",
+      "categories": [
+        {
+          "name": "和風茶",
+          "itemCount": 3,
+          "notes": "單一價格"
+        },
+        {
+          "name": "複方茶",
+          "itemCount": 4,
+          "notes": "單一價格"
+        },
+        {
+          "name": "自然茶",
+          "itemCount": 7,
+          "notes": "單一價格"
+        },
+        {
+          "name": "纖果爽",
+          "itemCount": 8,
+          "notes": "單一價格"
+        },
+        {
+          "name": "極韻白奶",
+          "itemCount": 6,
+          "notes": "單一價格"
+        },
+        {
+          "name": "厚奶茶",
+          "itemCount": 10,
+          "notes": "單一價格"
+        },
+        {
+          "name": "鮮乳定製",
+          "itemCount": 8,
+          "notes": "部分有茶乳 / 乳茶兩欄"
+        },
+        {
+          "name": "乳酸樂多",
+          "itemCount": 4,
+          "notes": "單一價格"
+        },
+        {
+          "name": "JLJL 益生菌",
+          "itemCount": 2,
+          "notes": "單一價格 79"
+        },
+        {
+          "name": "極韻花生",
+          "itemCount": 3,
+          "notes": "單一價格 99"
+        }
+      ],
+      "totalItems": 55,
+      "sizes": {
+        "system": "單一規格為主",
+        "detail": "多數品項一個價格；鮮乳定製部分品項分茶乳 / 乳茶"
+      },
+      "priceRange": {
+        "min": 35,
+        "max": 99,
+        "presentation": "品名右側一個價格；鮮乳定製用兩欄"
+      },
+      "sugarOptions": "無糖、1分糖、3分糖、5分糖、8分糖（推薦）",
+      "iceAndTempOptions": "35%冰、五顆冰、完全去冰、溫、熱；冰塊制度以顆數與百分比並用",
+      "toppingsAndCustomizations": {
+        "list": [
+          "蜜漬白玉丸"
+        ],
+        "pricing": "+10元",
+        "rules": [
+          "圖片僅供參考，請以實物為準",
+          "不提供加料",
+          "含有麩質（圖片僅供參考，請以實物為準）"
+        ]
+      },
+      "combosAndPromos": [
+        "蜜漬白玉丸 +10元"
+      ],
+      "iconsAndAnnotations": [
+        "茶品編號 8YO、307、308、406、505",
+        "推薦標示",
+        "無咖啡因",
+        "含有麩質",
+        "不提供加料",
+        "飲品情報 QR"
+      ],
+      "architecturalHighlights": [
+        "用茶品編號系統介紹基底茶",
+        "多數品項單一規格、單一價格",
+        "圖示說明不提供加料、麩質與甜度冰量"
+      ],
+      "pending": [
+        "部分品項旁小圖示意義待確認"
+      ]
+    },
+    {
+      "brandName": "得正",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "9a06f6ea4868aed8f509b63ad3484f2a1389c8fe69595bc0fde58ee43bd94687.webp"
+      ],
+      "menuVersionOrStore": "OOLONG TEA PROJECT；圖面未標門市",
+      "categories": [
+        {
+          "name": "Original TEA 經典原茶",
+          "itemCount": 5,
+          "notes": "M / L"
+        },
+        {
+          "name": "Double FRUIT 雙果",
+          "itemCount": 6,
+          "notes": "M / L"
+        },
+        {
+          "name": "Cheese MILK FOAM 芝士奶蓋",
+          "itemCount": 4,
+          "notes": "M / L；奶蓋固定少冰"
+        },
+        {
+          "name": "Classic MILK TEA 經典奶茶",
+          "itemCount": 5,
+          "notes": "M / L；焙吉奶茶只有一個價格"
+        },
+        {
+          "name": "Fresh MILK 鮮奶",
+          "itemCount": 4,
+          "notes": "M / L；焙吉鮮奶只有一個價格"
+        }
+      ],
+      "totalItems": 24,
+      "sizes": {
+        "system": "M 中杯 16oz / L 大杯 22oz",
+        "detail": "圖例寫明中杯 16oz、大杯 22oz"
+      },
+      "priceRange": {
+        "min": 25,
+        "max": 70,
+        "presentation": "英文分類標題下 M/L 兩欄"
+      },
+      "sugarOptions": "圖面未列出甜度選項，待確認",
+      "iceAndTempOptions": "奶蓋固定少冰；可調整為熱飲的品項用圖示標示",
+      "toppingsAndCustomizations": {
+        "list": [
+          "珍珠",
+          "黃金珍珠",
+          "焙烏龍茶凍"
+        ],
+        "pricing": "+10",
+        "rules": [
+          "奶蓋固定少冰"
+        ]
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "# 茶師推薦",
+        "M 中杯 / L 大杯",
+        "可調整為熱飲",
+        "中英雙語品名",
+        "奶蓋固定少冰"
+      ],
+      "architecturalHighlights": [
+        "分類少、品項精簡",
+        "中英雙語與容量盎司並陳",
+        "加料只有三種，統一 +10"
+      ],
+      "pending": [
+        "甜度選項未印在圖上"
+      ]
+    },
+    {
+      "brandName": "清心福全",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "a706fe87983d9f541c44dab06f243065fbb4e36f320d275a90f50c8d894b0730.avif"
+      ],
+      "convertedFrom": "/workspace/menu-analysis/converted-avif.png",
+      "menuVersionOrStore": "聯名 貓貓蟲咖波 © 2026 BUGCAT CAPOO；圖面未標門市",
+      "categories": [
+        {
+          "name": "茗品系列",
+          "itemCount": 6,
+          "notes": "M / L"
+        },
+        {
+          "name": "冬瓜/百香果系列",
+          "itemCount": 5,
+          "notes": "只有 L"
+        },
+        {
+          "name": "季節鮮果系列",
+          "itemCount": 14,
+          "notes": "M / L；部分單一規格"
+        },
+        {
+          "name": "鮮奶/拿鐵系列",
+          "itemCount": 12,
+          "notes": "本店使用台灣小農崙背鮮乳"
+        },
+        {
+          "name": "奶茶系列",
+          "itemCount": 15,
+          "notes": "M / L"
+        },
+        {
+          "name": "優多系列",
+          "itemCount": 6,
+          "notes": "只有 L"
+        },
+        {
+          "name": "果醋系列",
+          "itemCount": 6,
+          "notes": "M / L"
+        },
+        {
+          "name": "特調系列",
+          "itemCount": 13,
+          "notes": "含 Red Bull 系列"
+        },
+        {
+          "name": "冰淇淋系列",
+          "itemCount": 3,
+          "notes": "M / L 或單一規格"
+        },
+        {
+          "name": "冬季熱飲系列",
+          "itemCount": 6,
+          "notes": "M / L"
+        },
+        {
+          "name": "厚雪奶蓋系列",
+          "itemCount": 3,
+          "notes": "限定販售；只有 L"
+        },
+        {
+          "name": "益生菌纖維系列",
+          "itemCount": 2,
+          "notes": "限定販售；M / L"
+        },
+        {
+          "name": "艾思冰沙系列",
+          "itemCount": 4,
+          "notes": "限定販售；只有 L"
+        }
+      ],
+      "totalItems": 95,
+      "sizes": {
+        "system": "M / L，部分分類只有 L",
+        "detail": "冬瓜/百香、優多、厚雪奶蓋、艾思冰沙只有 L"
+      },
+      "priceRange": {
+        "min": 30,
+        "max": 90,
+        "presentation": "分類標題旁 M、L 圓標，價格分兩欄"
+      },
+      "sugarOptions": "少糖（8分）、半糖（5分）；本門市使用…其餘待確認",
+      "iceAndTempOptions": "正常冰、少冰、溫飲、熱飲；部分品項有冷熱限制註記",
+      "toppingsAndCustomizations": {
+        "list": [
+          "紅豆",
+          "茶粿茶凍",
+          "蜜桃醬",
+          "椰果",
+          "珍珠",
+          "冰淇淋",
+          "仙草凍",
+          "咖啡凍",
+          "蘆薈",
+          "布丁",
+          "藤黃果纖維益生菌菌粉"
+        ],
+        "pricing": "加料（須加價）/ Extras；各項加價金額待確認",
+        "rules": []
+      },
+      "combosAndPromos": [
+        "限定販售區塊"
+      ],
+      "iconsAndAnnotations": [
+        "愛心推薦",
+        "M / L 圓標",
+        "中英雙語",
+        "聯名角色",
+        "冰熱圖示"
+      ],
+      "architecturalHighlights": [
+        "分類卡片式排列，分類數量多",
+        "限定販售獨立成區",
+        "雙語品名與聯名視覺"
+      ],
+      "pending": [
+        "加料各項加價金額看不清",
+        "甜度是否還有其他選項待確認"
+      ]
+    },
+    {
+      "brandName": "50嵐",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "3aa7167d7fcd72409e61d84ceae0218ab7aeb772bb3c68d35cf39d4f2affb678.jpg"
+      ],
+      "menuVersionOrStore": "9 March 2026",
+      "categories": [
+        {
+          "name": "找好茶 FLAVORED TEA",
+          "itemCount": 14,
+          "notes": "M / L"
+        },
+        {
+          "name": "找奶茶 CLASSIC MILK TEA",
+          "itemCount": 13,
+          "notes": "M / L"
+        },
+        {
+          "name": "找拿鐵 TEA LATTE",
+          "itemCount": 13,
+          "notes": "M / L"
+        },
+        {
+          "name": "找新鮮 FRESH JUICE",
+          "itemCount": 8,
+          "notes": "M / L"
+        },
+        {
+          "name": "找冰淇淋 ICE CREAM",
+          "itemCount": 6,
+          "notes": "M / L"
+        }
+      ],
+      "totalItems": 54,
+      "sizes": {
+        "system": "M / L",
+        "detail": "全部分類使用 M、L 兩欄"
+      },
+      "priceRange": {
+        "min": 30,
+        "max": 80,
+        "presentation": "品名右側 M、L 兩欄價格"
+      },
+      "sugarOptions": "無糖、微糖、半糖、少糖、全糖",
+      "iceAndTempOptions": "溫/熱、去冰、微冰、少冰、全冰",
+      "toppingsAndCustomizations": {
+        "list": [
+          "波霸",
+          "珍珠",
+          "燕麥",
+          "椰果"
+        ],
+        "pricing": "圖面未印加料價格，待確認",
+        "rules": [
+          "加料不提供溫熱飲品，其餘皆可"
+        ]
+      },
+      "combosAndPromos": [
+        "熱情外送，熱飲不加價",
+        "來店自取盡享有買五送一",
+        "加料不提供溫熱飲品"
+      ],
+      "iconsAndAnnotations": [
+        "推薦",
+        "季節限定",
+        "鮮奶油",
+        "冬季",
+        "中英雙語",
+        "TOP1–TOP5",
+        "糖量冰量色條"
+      ],
+      "architecturalHighlights": [
+        "分類名稱統一用「找」開頭",
+        "底部用色條呈現糖量與冰量",
+        "促銷與外送規則寫在底部"
+      ],
+      "pending": [
+        "加料價格未印在圖上"
+      ]
+    },
+    {
+      "brandName": "待確認",
+      "brandNameConfirmed": false,
+      "sourceFiles": [
+        "026fb02ee123ce1d321f0214280d784f0d125fe93c9a1dcaa722dbb1c615ab03.jpg"
+      ],
+      "menuVersionOrStore": "2026.08.25 V1版",
+      "visualFeatures": "淺灰綠底。分類有研選純茶、國產鮮乳、UG奶茶、靜岡抹茶、雲頂奶蓋、果香四溢。招牌品項「三窨十五茉」。圖面沒有品牌名稱或 Logo。",
+      "categories": [
+        {
+          "name": "研選純茶",
+          "itemCount": 5,
+          "notes": "皆可熱飲；只有 L"
+        },
+        {
+          "name": "靜岡抹茶",
+          "itemCount": 2,
+          "notes": "固定少冰不可加料；M"
+        },
+        {
+          "name": "國產鮮乳",
+          "itemCount": 7,
+          "notes": "皆可熱飲；M / L"
+        },
+        {
+          "name": "雲頂奶蓋",
+          "itemCount": 2,
+          "notes": "固定少冰不可加料；M"
+        },
+        {
+          "name": "UG 奶茶",
+          "itemCount": 7,
+          "notes": "內含國產鮮乳，皆可熱飲；M / L"
+        },
+        {
+          "name": "果香四溢",
+          "itemCount": 3,
+          "notes": "只有 L"
+        }
+      ],
+      "totalItems": 26,
+      "sizes": {
+        "system": "依分類不同",
+        "detail": "純茶與果香只有 L；鮮乳與 UG 奶茶有 M/L；抹茶與奶蓋只有 M"
+      },
+      "priceRange": {
+        "min": 40,
+        "max": 95,
+        "presentation": "品名右側價格；有 M/L 的分類分兩欄"
+      },
+      "sugarOptions": "圖面未列出甜度選項，待確認",
+      "iceAndTempOptions": "皆可熱飲（純茶、鮮乳、UG 奶茶）；固定少冰（抹茶、雲頂奶蓋）；青檸桂蜜最低三分糖、固定微冰",
+      "toppingsAndCustomizations": {
+        "list": [
+          "紅烏龍茶凍",
+          "燕麥粒"
+        ],
+        "pricing": "各 15",
+        "rules": [
+          "靜岡抹茶、雲頂奶蓋固定少冰不可加料"
+        ]
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "★ 推薦飲品",
+        "※ 只提供冷飲",
+        "版本日期 2026.08.25 V1版",
+        "奶牛圖示"
+      ],
+      "architecturalHighlights": [
+        "以茶款為主軸，同一茶款延伸成純茶、鮮奶茶、奶茶",
+        "用文字直接寫冷熱與加料限制",
+        "版本號印在右上角"
+      ],
+      "pending": [
+        "品牌名稱未印在圖上"
+      ]
+    },
+    {
+      "brandName": "CITY MILK",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "43a9989ab3c9ab830c3e8bc1c2e12e037487e48c504597befcb30598589332bf.jpg"
+      ],
+      "menuVersionOrStore": "SEP.2026",
+      "categories": [
+        {
+          "name": "鮮果.奶",
+          "itemCount": 6,
+          "notes": "單一規格"
+        },
+        {
+          "name": "純粹.果",
+          "itemCount": 3,
+          "notes": "單一規格"
+        },
+        {
+          "name": "雙果.多果",
+          "itemCount": 4,
+          "notes": "單一規格"
+        },
+        {
+          "name": "鮮果.多多",
+          "itemCount": 5,
+          "notes": "單一規格"
+        },
+        {
+          "name": "布丁.奶",
+          "itemCount": 8,
+          "notes": "單一規格"
+        },
+        {
+          "name": "經典.原味",
+          "itemCount": 3,
+          "notes": "單一規格"
+        },
+        {
+          "name": "厚濃.奶",
+          "itemCount": 7,
+          "notes": "單一規格"
+        }
+      ],
+      "totalItems": 36,
+      "sizes": {
+        "system": "單一規格",
+        "detail": "每個品項只有一個價格"
+      },
+      "priceRange": {
+        "min": 80,
+        "max": 125,
+        "presentation": "品名右側一個價格；品名下寫推薦糖量與冰量"
+      },
+      "sugarOptions": "全糖、半糖、1/3糖、不加糖；各品項印推薦糖量",
+      "iceAndTempOptions": "冰塊（固定冰沙）、微冰（半冰沙）、去冰（冰淇凌口感）、完全去冰",
+      "toppingsAndCustomizations": {
+        "list": [
+          "奶類品項"
+        ],
+        "pricing": "奶類品項 +25元 即可升級",
+        "rules": [
+          "「去冰」無法喝到本店獨特小碎冰口感"
+        ]
+      },
+      "combosAndPromos": [
+        "So Good 高蛋白燕麥奶 即可升級"
+      ],
+      "iconsAndAnnotations": [
+        "推薦糖量與冰量寫在品名下",
+        "SEP.2026",
+        "糖量冰量圖示杯"
+      ],
+      "architecturalHighlights": [
+        "以冰沙與奶昔為主，單一規格",
+        "每個品項附推薦糖量與冰量",
+        "升級加價獨立標示"
+      ],
+      "pending": [
+        "圖面標題為 CITY MILK，是否即「都可」待確認"
+      ]
+    },
+    {
+      "brandName": "序",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "ea13d07528036f73c629c9025f9a44507cbdc5e65f9dc9b9b60733c07d500666.jpg"
+      ],
+      "menuVersionOrStore": "一杯一づく；圖面未標門市",
+      "categories": [
+        {
+          "name": "序・職選純茶",
+          "itemCount": 6,
+          "notes": "L / M"
+        },
+        {
+          "name": "序・果香特調",
+          "itemCount": 7,
+          "notes": "M / L；部分季節限定"
+        },
+        {
+          "name": "序・頂上奶茶/那堤",
+          "itemCount": 5,
+          "notes": "冷飲 M/L，熱飲 M"
+        },
+        {
+          "name": "序・400沫咖啡奶霜",
+          "itemCount": 3,
+          "notes": "僅限冷飲"
+        },
+        {
+          "name": "序・海鹽奶蓋",
+          "itemCount": 7,
+          "notes": "M / L"
+        },
+        {
+          "name": "序・無咖啡因",
+          "itemCount": 3,
+          "notes": "M / L 或單一 L"
+        }
+      ],
+      "totalItems": 31,
+      "sizes": {
+        "system": "M / L",
+        "detail": "熱飲以 M 計；500c.c 為熱飲容量"
+      },
+      "priceRange": {
+        "min": 39,
+        "max": 95,
+        "presentation": "品名旁標 M、L 價格；熱飲另列價格"
+      },
+      "sugarOptions": "無糖、一分糖、微糖、半糖、少糖、正常",
+      "iceAndTempOptions": "正常、微冰、去冰、熱；部分品項僅限冷飲或最低微糖微冰",
+      "toppingsAndCustomizations": {
+        "list": [
+          "金珠",
+          "茶凍",
+          "玫瑰凍",
+          "海鹽奶蓋"
+        ],
+        "pricing": "+10、+10、+15、+30",
+        "rules": [
+          "熱飲、果香特調系列不提供加料奶蓋",
+          "經典飲品不可加料"
+        ]
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "人氣推薦",
+        "不可加料",
+        "整顆蘋果現榨",
+        "季節限定",
+        "100% 台糖甘蔗液糖",
+        "100% 原葉茶",
+        "0 人工反式脂肪",
+        "500c.c 為熱飲容量",
+        "風味說明（前調、後韻）"
+      ],
+      "architecturalHighlights": [
+        "左側為人氣推薦九宮格",
+        "品項附風味前調與後韻",
+        "加料限制依分類區分"
+      ],
+      "pending": []
+    },
+    {
+      "brandName": "迷客夏",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b717ba402eebb288c5f5b947923aec26f38ec63287a3088b47e2170c292cd75f.jpg"
+      ],
+      "menuVersionOrStore": "2026-11-11",
+      "categories": [
+        {
+          "name": "季節限定",
+          "itemCount": 12,
+          "notes": "M / L 或單一 L"
+        },
+        {
+          "name": "鮮調果茶",
+          "itemCount": 10,
+          "notes": "只有 L"
+        },
+        {
+          "name": "醇萃茶",
+          "itemCount": 5,
+          "notes": "只有 L"
+        },
+        {
+          "name": "無咖啡因",
+          "itemCount": 7,
+          "notes": "M / L 或單一價格"
+        },
+        {
+          "name": "醇濃鮮奶茶",
+          "itemCount": 10,
+          "notes": "M / L"
+        },
+        {
+          "name": "醇濃綠光鮮奶",
+          "itemCount": 5,
+          "notes": "M / L；家庭號 169"
+        }
+      ],
+      "totalItems": 49,
+      "sizes": {
+        "system": "M / L，部分分類只有 L",
+        "detail": "鮮調果茶、醇萃茶只有 L；另有家庭號"
+      },
+      "priceRange": {
+        "min": 40,
+        "max": 169,
+        "presentation": "分類標題旁 M、L；單一規格只印一價"
+      },
+      "sugarOptions": "正常、少糖、半糖、微糖、無糖",
+      "iceAndTempOptions": "正常、少冰、微冰、去冰、溫、熱",
+      "toppingsAndCustomizations": {
+        "list": [
+          "珍珠",
+          "仙草凍",
+          "綠茶凍",
+          "蜂蜜黑糖粉粿",
+          "太妃奶Q"
+        ],
+        "pricing": "前三項 10；後兩項 15",
+        "rules": []
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "人氣推薦",
+        "無咖啡因",
+        "冷飲限定",
+        "冬季推薦 TOP 01",
+        "日期 2026-11-11"
+      ],
+      "architecturalHighlights": [
+        "左側放產品照片與冬季推薦",
+        "加料分 10 元與 15 元兩階",
+        "家庭號獨立高價"
+      ],
+      "pending": []
+    },
+    {
+      "brandName": "龜記",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "9ec0e3bcb534f3db77c7b7c74e99167234a0fc4f313a3422418b291b333fa641.jpg"
+      ],
+      "menuVersionOrStore": "圖面未標版本或門市；底部圖例寫「龜記推薦」",
+      "categories": [
+        {
+          "name": "醇萃",
+          "itemCount": 7,
+          "notes": "客製調整：限純蜜；單一價格"
+        },
+        {
+          "name": "奶茶",
+          "itemCount": 6,
+          "notes": "客製調整：限純蜜"
+        },
+        {
+          "name": "小農鮮乳坊",
+          "itemCount": 5,
+          "notes": "客製調整：限燕麥奶、純蜜"
+        },
+        {
+          "name": "鄉韻",
+          "itemCount": 9,
+          "notes": "單一價格"
+        },
+        {
+          "name": "果茶",
+          "itemCount": 8,
+          "notes": "單一價格"
+        },
+        {
+          "name": "抹茶",
+          "itemCount": 3,
+          "notes": "單一價格"
+        }
+      ],
+      "totalItems": 38,
+      "sizes": {
+        "system": "單一規格",
+        "detail": "每個品項一個價格"
+      },
+      "priceRange": {
+        "min": 45,
+        "max": 95,
+        "presentation": "品名右側一個價格"
+      },
+      "sugarOptions": "不另外加糖、最少糖、微糖、中糖、少糖、正常",
+      "iceAndTempOptions": "去冰、微冰、少冰、正常；冷飲與熱飲用圓點顏色區分",
+      "toppingsAndCustomizations": {
+        "list": [
+          "珍珠",
+          "椰果",
+          "蘆薈",
+          "紅寶茶凍"
+        ],
+        "pricing": "+12、+12、+20、+20",
+        "rules": [
+          "燕麥奶 +10，限小農系列",
+          "純蜜 +20，限醇萃、奶茶、小農系列",
+          "金萱可食，本身有含糖"
+        ]
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "冷飲",
+        "熱飲",
+        "龜記推薦",
+        "無添加茶",
+        "本身有含糖",
+        "總熱量、總糖量、總咖啡因、茶葉產地表 QR"
+      ],
+      "architecturalHighlights": [
+        "單一規格、單一價格",
+        "客製調整依分類限制",
+        "用顏色圓點標示冷熱"
+      ],
+      "pending": []
+    },
+    {
+      "brandName": "待確認",
+      "brandNameConfirmed": false,
+      "sourceFiles": [
+        "66cb4e965276d6d56d5690b2c5236ea0556b295cea4c0a7a5d0df7de5bff1632.jpg",
+        "f9e561a74a90e9b7c380df50aff8cc3a60e3c618c829bb7626d13031a7f1f305.jpg"
+      ],
+      "menuVersionOrStore": "2 頁；圖面未標版本或門市",
+      "visualFeatures": "兩頁直式菜單。分類有職人手作、期間限定、抹茶系列 NEW、牧場直送、嚴選茗品、經典純粹、匠人茶點、雲朵奶蓋、香醇濃郁。特色是酪梨奶蓋與玉露青茶。圖面沒有品牌名稱或 Logo。",
+      "categories": [
+        {
+          "name": "職人手作",
+          "itemCount": 8,
+          "notes": "只有 L；部分最低甜度 1 分糖"
+        },
+        {
+          "name": "期間限定",
+          "itemCount": 3,
+          "notes": "M / L 欄位，價格多為單一"
+        },
+        {
+          "name": "抹茶系列",
+          "itemCount": 5,
+          "notes": "NEW；M / L"
+        },
+        {
+          "name": "牧場直送",
+          "itemCount": 3,
+          "notes": "M / L"
+        },
+        {
+          "name": "嚴選茗品",
+          "itemCount": 3,
+          "notes": "只有 L"
+        },
+        {
+          "name": "經典純粹",
+          "itemCount": 6,
+          "notes": "只有 L"
+        },
+        {
+          "name": "匠人茶點",
+          "itemCount": 1,
+          "notes": "酪梨奶蓋泡芙 $85/2入 $170/4入 $255/6入"
+        },
+        {
+          "name": "雲朵奶蓋",
+          "itemCount": 4,
+          "notes": "只有 L"
+        },
+        {
+          "name": "香醇濃郁",
+          "itemCount": 6,
+          "notes": "只有 L"
+        }
+      ],
+      "totalItems": 39,
+      "sizes": {
+        "system": "依分類不同",
+        "detail": "多數只有 L；抹茶與牧場直送有 M/L"
+      },
+      "priceRange": {
+        "min": 35,
+        "max": 99,
+        "presentation": "價格前有 $；飲品最高 99；茶點另以入數計價"
+      },
+      "sugarOptions": "圖面未列出完整甜度表；部分品項註明最低甜度 1 分糖",
+      "iceAndTempOptions": "僅提供冷飲圖示；熱飲僅提供中杯",
+      "toppingsAndCustomizations": {
+        "list": [
+          "可可奶蓋",
+          "波霸珍珠",
+          "Bubble",
+          "嫩仙草",
+          "烤糖蕎麥凍",
+          "珈琲粉粿",
+          "Coffee Jelly",
+          "酪梨奶蓋"
+        ],
+        "pricing": "+30、+10、+10、+10、+20、+20、+35",
+        "rules": [
+          "無咖啡因飲品請諮詢店員"
+        ]
+      },
+      "combosAndPromos": [],
+      "iconsAndAnnotations": [
+        "人氣推薦",
+        "僅提供冷飲",
+        "本產品含鮮奶",
+        "NEW",
+        "季節限定",
+        "含咖啡因/無咖啡因",
+        "熱飲僅提供中杯",
+        "英譯品名"
+      ],
+      "architecturalHighlights": [
+        "兩頁合併為一個品牌",
+        "加料價格階層多",
+        "茶點以入數計價"
+      ],
+      "pending": [
+        "品牌名稱未印在圖上",
+        "完整甜度選項未印在圖上"
+      ]
+    },
+    {
+      "brandName": "麻古茶坊",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "229af2960adf05bcfe99fba85037d6c2bd4b3ae335f7a13737023a84b048e00f.jpg"
+      ],
+      "menuVersionOrStore": "MACU；圖面未標門市",
+      "categories": [
+        {
+          "name": "飲中甜品",
+          "itemCount": 10,
+          "notes": "季節限定；L / 瓶"
+        },
+        {
+          "name": "咖啡系列",
+          "itemCount": 2,
+          "notes": "M"
+        },
+        {
+          "name": "果粒茶系列",
+          "itemCount": 5,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "原味茶",
+          "itemCount": 7,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "濃醇系列",
+          "itemCount": 3,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "經典特調",
+          "itemCount": 3,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "鮮果茶飲",
+          "itemCount": 7,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "芝芝系列",
+          "itemCount": 5,
+          "notes": "M / L"
+        },
+        {
+          "name": "寶石系列（無咖啡因）",
+          "itemCount": 1,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "鮮奶系列",
+          "itemCount": 3,
+          "notes": "L / 瓶"
+        }
+      ],
+      "totalItems": 46,
+      "sizes": {
+        "system": "L / 瓶，部分 M",
+        "detail": "多數 L 與瓶兩欄；咖啡為 M；芝芝為 M/L"
+      },
+      "priceRange": {
+        "min": 40,
+        "max": 110,
+        "presentation": "分類標題旁 L、瓶 或 M、L"
+      },
+      "sugarOptions": "無糖、一分、三分、半糖、八分、正常",
+      "iceAndTempOptions": "去冰、微冰、少冰、正常冰；品項旁標冷、熱或冷/熱",
+      "toppingsAndCustomizations": {
+        "list": [
+          "波霸",
+          "椰果",
+          "雙Q果",
+          "波波",
+          "紅寶粉粿",
+          "綠茶凍",
+          "開心果脆脆",
+          "金絨芝芝",
+          "芝芝",
+          "開心果芝芝"
+        ],
+        "pricing": "+10、+20、+35 三階",
+        "rules": []
+      },
+      "combosAndPromos": [
+        "買5送1",
+        "攜帶「麻古美日瓶」回購瓶裝任一飲品現折10元"
+      ],
+      "iconsAndAnnotations": [
+        "推薦飲品",
+        "無咖啡因",
+        "甜度冰量圖例",
+        "中英雙語",
+        "季節限定",
+        "QR 加入會員、線上點餐、官方網站"
+      ],
+      "architecturalHighlights": [
+        "L 與瓶雙規格",
+        "加料三階加價",
+        "左側直欄放促銷與會員入口"
+      ],
+      "pending": []
+    },
+    {
+      "brandName": "鮮茶道",
+      "brandNameConfirmed": true,
+      "sourceFiles": [
+        "b61596ebd9b0a69e9addcd88087f2f761c76c4bc7a2bc6454a606905a4c80425.jpg",
+        "59bb4368ac86f4e5abc6b83c9880caa3cec372c2ed0ff6d9806d72d642d28258.jpg"
+      ],
+      "menuVersionOrStore": "2 頁；杯身印 Presotea",
+      "categories": [
+        {
+          "name": "奶茶繽紛樂",
+          "itemCount": 12,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "鮮奶系列",
+          "itemCount": 3,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "奶霜系列",
+          "itemCount": 4,
+          "notes": "只有 L"
+        },
+        {
+          "name": "無咖啡因",
+          "itemCount": 10,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "果然纖滋味",
+          "itemCount": 8,
+          "notes": "只有 L"
+        },
+        {
+          "name": "鮮淬茶",
+          "itemCount": 11,
+          "notes": "L / 瓶"
+        },
+        {
+          "name": "特等茶",
+          "itemCount": 2,
+          "notes": "只有 L"
+        },
+        {
+          "name": "雨林聯盟認證茶葉",
+          "itemCount": 4,
+          "notes": "只有 L"
+        },
+        {
+          "name": "季節限定",
+          "itemCount": 10,
+          "notes": "L / 瓶；分月份"
+        }
+      ],
+      "totalItems": 64,
+      "sizes": {
+        "system": "L / 瓶",
+        "detail": "部分分類只有 L"
+      },
+      "priceRange": {
+        "min": 35,
+        "max": 110,
+        "presentation": "分類標題旁 L、瓶 兩欄"
+      },
+      "sugarOptions": "圖面未列出甜度選項，待確認",
+      "iceAndTempOptions": "可提供溫熱飲（圖例）",
+      "toppingsAndCustomizations": {
+        "list": [],
+        "pricing": "圖面未列加料價目，待確認",
+        "rules": []
+      },
+      "combosAndPromos": [
+        "全品項飲品 買5送1",
+        "買10送1（限最低價飲品）",
+        "每週一健康無糖日 鮮淬茶 L/無糖 任選 3杯 90元",
+        "持鮮茶道Pro瓶 回購「瓶」裝規格飲品 折20元",
+        "Pro空瓶 30元/個",
+        "輕巧環保袋 19元/個",
+        "Good袋 5元/個",
+        "塑膠袋 1元/個"
+      ],
+      "iconsAndAnnotations": [
+        "熱銷推薦飲品",
+        "可提供溫熱飲",
+        "雨林聯盟認證",
+        "杯身 Presotea",
+        "英譯品名"
+      ],
+      "architecturalHighlights": [
+        "兩頁合併",
+        "L 與瓶雙規格",
+        "促銷與環保袋價目集中在右側"
+      ],
+      "pending": [
+        "甜度與加料規則未印在圖上"
+      ]
+    }
+  ]
+}

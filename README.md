@@ -1,55 +1,40 @@
-# menu-architecture-compare
+# 跨品牌飲料菜單架構分析與比對
 
-跨品牌飲料菜單架構分析與比對靜態網頁。資料來自 `data/brands.json`（須 **14** 個品牌，`brandCount` 與 `brands.length` 皆為 14）。
+純靜態網頁，可自 `main` 分支根目錄直接發布至 GitHub Pages（已含 `.nojekyll`），無需建置步驟。
 
-## 檔案
+## 檔案結構
 
-| 檔案 | 說明 |
+| 路徑 | 說明 |
 |------|------|
-| `index.html` | 頁面結構（繁中 UI） |
-| `styles.css` | 淺色編輯風格、響應式版面 |
-| `app.js` | 載入驗證、KPI、圖表、篩選排序、並排比較、品牌詳情抽屜 |
-| `data/brands.json` | 品牌原始資料（由資料產出任務寫入，本頁不修改內容） |
+| `data/brands.json` | 14 品牌完整菜單架構資料（唯一資料來源） |
+| `index.html` | 頁面骨架 |
+| `styles.css` | 樣式 |
+| `app.js` | 讀取 JSON、指標、圖表、表格篩選、並排對照、品牌詳情 |
+
+## `data/brands.json` 資料結構
+
+- **頂層**：`generatedAt`、`brandCount`、`sourceImageCount`、`note`、`brands`（陣列，固定 14 筆）。
+- **每品牌**：`brandName`、`brandNameConfirmed`、`categories[]`（`name` / `itemCount` / `notes`）、`totalItems`、`sizes`、`priceRange`、`sugarOptions`、`iceAndTempOptions`、`toppingsAndCustomizations`、`combosAndPromos`、`iconsAndAnnotations`、`architecturalHighlights`、`pending`。
+- 圖面未印出或無法辨識的欄位保留原文並標「待確認」；前端以標籤顯示，**請勿在 JSON 中自行補造品項或價格**。
+
+## 新增品牌（增量更新）
+
+1. 在 `brands` 陣列**末尾**新增一筆物件（欄位與現有品牌相同）。
+2. 將 `brandCount` 改為新總數。
+3. 必要時更新 `generatedAt`、`sourceImageCount`、`note`。
+4. 本機用靜態伺服器開啟頁面，確認指標列、比較表與圖表數量正確。
 
 ## 本機預覽
 
-需透過 HTTP 提供靜態檔（`fetch` 無法讀取 `file://`）：
-
 ```bash
-cd /workspace
 python3 -m http.server 8080
 ```
 
-瀏覽器開啟 `http://localhost:8080/`。
+瀏覽器開啟 `http://127.0.0.1:8080/`。
 
-## 功能摘要
+## UAT 檢查（非工程）
 
-- **KPI**：品牌數、品項總數、尺寸系統分布、價格帶分布、待確認標記數
-- **SVG 圖表**：品項數長條、價格區間啞鈴圖、尺寸／客製化摘要
-- **總表**：搜尋、價格帶／尺寸篩選、僅待確認、欄位排序
-- **並排比較**：勾選 2～4 品牌
-- **詳情抽屜**：已知欄位區塊 + 品項列表（若有）+ 原始 JSON
-- 欄位含「待確認」時以標籤顯示，不捏造數值
-
-## GitHub Pages
-
-Repo 根目錄含 `.nojekyll`。將分支部署至 Pages 後，根路徑即可載入 `data/brands.json`。
-
-## 手動驗收（UAT）
-
-1. 確認 `data/brands.json` 存在且 `python3 -m json.tool data/brands.json` 通過。
-2. 開啟首頁：頂部應顯示註記與產生時間，**不**出現紅色錯誤列。
-3. KPI 區「品牌數」為 **14**。
-4. 在搜尋框輸入某品牌名稱，表格只顯示符合列。
-5. 勾選 2 個品牌：「並排比較」出現兩欄卡片；勾選第 5 個時無法再勾（最多 4）。
-6. 點某列「檢視」：右側抽屜開啟，含 JSON；按 × 或 Esc 關閉。
-7. 點表頭「品項數」：排序方向改變。
-8. 勾選「僅顯示含待確認」：只留有待確認標記的品牌。
-
-## PR 摘要（給開發交接）
-
-**What changed**：新增靜態比對站 `index.html`、`styles.css`、`app.js`，更新 `README.md`。
-
-**Why**：讓 PM／營運能以單一頁面比較 14 家飲料品牌菜單架構，並標示待確認欄位。
-
-**How to test**：寫入完整 `data/brands.json` 後依上方 UAT 步驟操作。
+1. 首頁總覽顯示品牌數 14、品項總數與待確認數。
+2. 比較表搜尋「買五」可篩到相關促銷品牌。
+3. 勾選 2～4 個品牌，並排區塊出現對照卡片。
+4. 點任一品牌列，右側抽屜顯示分類橫條與待確認清單。

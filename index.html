@@ -77,9 +77,39 @@
               </select>
             </label>
             <label>
-              尺寸系統
-              <select id="filter-size-system">
+              規格制度
+              <select id="filter-size-bucket">
                 <option value="">全部</option>
+                <option value="M/L">M／L（含中／大）</option>
+                <option value="L/瓶">L／瓶</option>
+                <option value="單一規格">單一規格</option>
+                <option value="依分類不同">依分類不同</option>
+              </select>
+            </label>
+            <label>
+              促銷規則
+              <select id="filter-promo">
+                <option value="">全部</option>
+                <option value="buy5">買五送一</option>
+                <option value="bottle">回購瓶折價</option>
+                <option value="none">無列印促銷</option>
+              </select>
+            </label>
+            <label>
+              加料定價
+              <select id="filter-topping">
+                <option value="">全部</option>
+                <option value="single">單一／統一加價</option>
+                <option value="tiered">多階定價</option>
+                <option value="pending">待確認</option>
+              </select>
+            </label>
+            <label>
+              雙語標示
+              <select id="filter-bilingual">
+                <option value="">全部</option>
+                <option value="yes">有雙語／英文分類</option>
+                <option value="no">無明顯雙語</option>
               </select>
             </label>
             <label class="checkbox-label">
@@ -95,11 +125,11 @@
                 <th scope="col" class="col-check">比較</th>
                 <th scope="col" data-sort="name" class="sortable">品牌</th>
                 <th scope="col" data-sort="itemCount" class="sortable num">品項數</th>
-                <th scope="col" data-sort="category" class="sortable">分類架構</th>
-                <th scope="col" data-sort="sizeSystem" class="sortable">尺寸系統</th>
-                <th scope="col" data-sort="customization" class="sortable">客製化</th>
-                <th scope="col" data-sort="priceBand" class="sortable">價格帶</th>
-                <th scope="col" data-sort="priceMin" class="sortable num">價格區間</th>
+                <th scope="col" data-sort="categoryCount" class="sortable num">分類數</th>
+                <th scope="col" data-sort="sizeBucket" class="sortable">規格制度</th>
+                <th scope="col" data-sort="customization" class="sortable">甜度／冰量／加料</th>
+                <th scope="col" data-sort="priceMin" class="sortable num">最低價</th>
+                <th scope="col" data-sort="priceMax" class="sortable num">最高價</th>
                 <th scope="col" data-sort="pending" class="sortable num">待確認</th>
                 <th scope="col" class="col-action">詳情</th>
               </tr>

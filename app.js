@@ -26,6 +26,12 @@
    *   priceMin: number | null;
    *   priceMax: number | null;
    *   pendingCount: number;
+   *   categoryCount: number;
+   *   sizeBucket: string;
+   *   promoBuy5: boolean;
+   *   promoBottle: boolean;
+   *   toppingKind: string;
+   *   isBilingual: boolean;
    *   searchText: string;
    * }} BrandRow */
 
@@ -49,7 +55,10 @@
     comparePanel: document.getElementById("compare-panel"),
     filterSearch: document.getElementById("filter-search"),
     filterPriceBand: document.getElementById("filter-price-band"),
-    filterSizeSystem: document.getElementById("filter-size-system"),
+    filterSizeBucket: document.getElementById("filter-size-bucket"),
+    filterPromo: document.getElementById("filter-promo"),
+    filterTopping: document.getElementById("filter-topping"),
+    filterBilingual: document.getElementById("filter-bilingual"),
     filterPendingOnly: document.getElementById("filter-pending-only"),
     brandsTbody: document.getElementById("brands-tbody"),
     brandsTable: document.getElementById("brands-table"),
@@ -303,6 +312,160 @@
   }
 
   /**
+   * @param {string} systemText
+   */
+  function classifySizeBucket(systemText) {
+    const sys = systemText || "";
+    if (/瓶/.test(sys)) {
+      return "L/瓶";
+    }
+    if (/單一/.test(sys)) {
+      return "單一規格";
+    }
+    if (/依分類/.test(sys)) {
+      return "依分類不同";
+    }
+    if (/M|中|L\s*\/\s*大/.test(sys)) {
+      return "M/L";
+    }
+    return sys || "待確認";
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function formatMenuCategories(brand) {
+    const cats = brand.categories;
+    if (Array.isArray(cats)) {
+      return cats
+        .map((c) => {
+          if (!isObject(c)) {
+            return asDisplayString(c);
+          }
+          const nm = asDisplayString(c.name ?? c["名稱"]);
+          const cnt = c.itemCount ?? c["品項數"];
+          return cnt !== undefined ? `${nm}（${cnt}）` : nm;
+        })
+        .join("、");
+    }
+    return flattenField(
+      pickFirst(brand, ["categoryStructure", "category_structure", "menuStructure", "分類架構"])
+    );
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function formatMenuSize(brand) {
+    const sizes = brand.sizes;
+    if (isObject(sizes)) {
+      const sys = asDisplayString(sizes.system ?? sizes["制度"]);
+      const det = asDisplayString(sizes.detail ?? sizes["說明"]);
+      if (sys !== "—" && det !== "—") {
+        return `${sys}｜${det}`;
+      }
+      return sys !== "—" ? sys : det;
+    }
+    return flattenField(pickFirst(brand, ["sizeSystem", "size_system", "cupSizes", "尺寸系統"]));
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function formatMenuCustomization(brand) {
+    const chunks = [];
+    const sugar = brand.sugarOptions ?? brand["甜度"];
+    const ice = brand.iceAndTempOptions ?? brand["冰量"];
+    if (sugar !== undefined) {
+      chunks.push(`甜度：${asDisplayString(sugar)}`);
+    }
+    if (ice !== undefined) {
+      chunks.push(`冰量／溫度：${asDisplayString(ice)}`);
+    }
+    const top = brand.toppingsAndCustomizations;
+    if (isObject(top)) {
+      const list = Array.isArray(top.list) ? top.list.map((x) => asDisplayString(x)).join("、") : "";
+      const pricing = asDisplayString(top.pricing);
+      chunks.push(`加料：${list || "—"}（${pricing}）`);
+    }
+    if (chunks.length === 0) {
+      return flattenField(
+        pickFirst(brand, ["customization", "customizations", "customOptions", "客製化"])
+      );
+    }
+    return chunks.join("；");
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function formatMenuPriceBand(brand) {
+    const pr = brand.priceRange;
+    if (isObject(pr)) {
+      const min = parseNumber(pr.min);
+      const max = parseNumber(pr.max);
+      const pres = pr.presentation ? asDisplayString(pr.presentation) : "";
+      if (min !== null && max !== null) {
+        return pres ? `${min}–${max} 元｜${pres}` : `${min}–${max} 元`;
+      }
+    }
+    return flattenField(pickFirst(brand, ["priceBand", "price_band", "priceTier", "價格帶"]));
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function detectPromoBuy5(brand) {
+    const promos = brand.combosAndPromos;
+    if (!Array.isArray(promos)) {
+      return false;
+    }
+    return promos.some((p) => /買\s*5\s*送\s*1|買五送一/i.test(String(p)));
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function detectPromoBottle(brand) {
+    const promos = brand.combosAndPromos;
+    if (!Array.isArray(promos)) {
+      return false;
+    }
+    return promos.some((p) => /回購.*瓶|瓶.*折|美日瓶|Pro瓶/i.test(String(p)));
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function classifyToppingKind(brand) {
+    const top = brand.toppingsAndCustomizations;
+    if (!isObject(top)) {
+      return "pending";
+    }
+    const pricing = String(top.pricing ?? "");
+    if (!pricing || PENDING_RE.test(pricing)) {
+      return "pending";
+    }
+    if (/三階|多階|\+10、\+20|10.*15.*20|10、15、20、25/.test(pricing)) {
+      return "tiered";
+    }
+    return "single";
+  }
+
+  /**
+   * @param {Record<string, unknown>} brand
+   */
+  function detectBilingual(brand) {
+    const blob = JSON.stringify([
+      brand.categories,
+      brand.iconsAndAnnotations,
+      brand.architecturalHighlights,
+      brand.combosAndPromos,
+    ]);
+    return /中英|雙語|English|FLAVORED|CLASSIC MILK|Original TEA|英譯/i.test(blob);
+  }
+
+  /**
    * @param {Record<string, unknown>} brand
    * @param {number} index
    * @returns {BrandRow}
@@ -317,35 +480,32 @@
           ? brand.slug
           : `brand-${index}`;
 
-    const category = flattenField(
-      pickFirst(brand, [
-        "categoryStructure",
-        "category_structure",
-        "categories",
-        "menuStructure",
-        "分類架構",
-      ])
+    const category = formatMenuCategories(brand);
+    const sizeSystem = formatMenuSize(brand);
+    const sizeBucket = classifySizeBucket(
+      isObject(brand.sizes) ? asDisplayString(brand.sizes.system) : sizeSystem
     );
-    const sizeSystem = flattenField(
-      pickFirst(brand, ["sizeSystem", "size_system", "sizes", "cupSizes", "尺寸系統", "杯型"])
-    );
-    const customization = flattenField(
-      pickFirst(brand, [
-        "customization",
-        "customizations",
-        "customOptions",
-        "客製化",
-        "甜度冰塊",
-      ])
-    );
-    const priceBand = flattenField(
-      pickFirst(brand, ["priceBand", "price_band", "priceTier", "價格帶"])
-    );
+    const customization = formatMenuCustomization(brand);
+    const priceBand = formatMenuPriceBand(brand);
     const itemCount = resolveItemCount(brand);
+    const categoryCount = Array.isArray(brand.categories) ? brand.categories.length : 0;
     const { min: priceMin, max: priceMax } = resolvePriceRange(brand);
     const pendingCount = countPendingDeep(brand);
+    const promoBuy5 = detectPromoBuy5(brand);
+    const promoBottle = detectPromoBottle(brand);
+    const toppingKind = classifyToppingKind(brand);
+    const isBilingual = detectBilingual(brand);
 
-    const searchText = [name, category, sizeSystem, customization, priceBand]
+    const searchText = [
+      name,
+      category,
+      sizeSystem,
+      sizeBucket,
+      customization,
+      priceBand,
+      ...(Array.isArray(brand.combosAndPromos) ? brand.combosAndPromos : []),
+      ...(Array.isArray(brand.architecturalHighlights) ? brand.architecturalHighlights : []),
+    ]
       .join(" ")
       .toLowerCase();
 
@@ -361,6 +521,12 @@
       priceMin,
       priceMax,
       pendingCount,
+      categoryCount,
+      sizeBucket,
+      promoBuy5,
+      promoBottle,
+      toppingKind,
+      isBilingual,
       searchText,
     };
   }
@@ -407,43 +573,44 @@
 
     const sizeDist = new Map();
     for (const r of list) {
-      const key = r.sizeSystem === "—" ? "（未標示）" : r.sizeSystem;
+      const key = r.sizeBucket === "—" ? "（未標示）" : r.sizeBucket;
       sizeDist.set(key, (sizeDist.get(key) ?? 0) + 1);
     }
-    const topSize = [...sizeDist.entries()].sort((a, b) => b[1] - a[1])[0];
-    const sizeSummary = topSize ? `${topSize[0]}（${topSize[1]} 牌）` : "—";
+    const sizeSummary = [...sizeDist.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k}×${v}`)
+      .join(" · ");
 
-    const bandDist = new Map();
-    for (const r of list) {
-      const key = r.priceBand === "—" ? "（未標示）" : r.priceBand;
-      bandDist.set(key, (bandDist.get(key) ?? 0) + 1);
-    }
-    const topBand = [...bandDist.entries()].sort((a, b) => b[1] - a[1])[0];
-    const bandSummary = topBand ? `${topBand[0]}（${topBand[1]} 牌）` : "—";
+    const priceMins = list.map((r) => r.priceMin).filter((v) => v !== null);
+    const priceMaxs = list.map((r) => r.priceMax).filter((v) => v !== null);
+    const cupPriceBand =
+      priceMins.length && priceMaxs.length
+        ? `${Math.min(...priceMins)}–${Math.max(...priceMaxs)} 元`
+        : "—";
 
     const cards = [
       {
-        label: "品牌數",
+        label: "總品牌數",
         value: String(EXPECTED_BRAND_COUNT),
         sub: `來源圖片 ${payload.sourceImageCount ?? "—"} 張`,
       },
       {
-        label: "品項總數",
+        label: "總品項數",
         value: itemsKnown === list.length ? String(totalItems) : `${totalItems}+`,
-        sub: itemsKnown < list.length ? `${list.length - itemsKnown} 牌品項數待確認` : "已加總各品牌品項數",
+        sub: itemsKnown < list.length ? `${list.length - itemsKnown} 牌品項數待確認` : "已加總各品牌 totalItems",
       },
       {
-        label: "尺寸系統分布",
-        value: sizeSummary,
-        sub: `${sizeDist.size} 種尺寸系統`,
+        label: "規格制度分布",
+        value: sizeSummary || "—",
+        sub: `${sizeDist.size} 種正規化規格類型`,
       },
       {
-        label: "價格帶分布",
-        value: bandSummary,
-        sub: `${bandDist.size} 種價格帶標示`,
+        label: "單杯價格帶",
+        value: cupPriceBand,
+        sub: "跨品牌最低價～最高價",
       },
       {
-        label: "待確認標記",
+        label: "待確認項目",
         value: String(pendingTotal),
         sub: `${pendingBrands} 個品牌含待確認欄位`,
       },
@@ -577,7 +744,7 @@
     const customTokens = new Map();
 
     for (const r of list) {
-      const sk = r.sizeSystem === "—" ? "（未標示）" : r.sizeSystem;
+      const sk = r.sizeBucket === "—" ? "（未標示）" : r.sizeBucket;
       sizeMap.set(sk, (sizeMap.get(sk) ?? 0) + 1);
 
       const ck = r.customization === "—" ? "（未標示）" : r.customization;
@@ -625,17 +792,14 @@
    * @param {BrandRow[]} list
    */
   function populateFilterOptions(list) {
-    if (!els.filterPriceBand || !els.filterSizeSystem) {
+    if (!els.filterPriceBand) {
       return;
     }
     const bands = new Set();
-    const sizes = new Set();
     for (const r of list) {
       bands.add(r.priceBand === "—" ? "" : r.priceBand);
-      sizes.add(r.sizeSystem === "—" ? "" : r.sizeSystem);
     }
     fillSelect(els.filterPriceBand, [...bands].filter(Boolean).sort());
-    fillSelect(els.filterSizeSystem, [...sizes].filter(Boolean).sort());
   }
 
   /**
@@ -662,7 +826,10 @@
   function getFilteredRows() {
     const q = (els.filterSearch?.value ?? "").trim().toLowerCase();
     const band = els.filterPriceBand?.value ?? "";
-    const size = els.filterSizeSystem?.value ?? "";
+    const sizeBucket = els.filterSizeBucket?.value ?? "";
+    const promo = els.filterPromo?.value ?? "";
+    const topping = els.filterTopping?.value ?? "";
+    const bilingual = els.filterBilingual?.value ?? "";
     const pendingOnly = Boolean(els.filterPendingOnly?.checked);
 
     return rows.filter((r) => {
@@ -672,7 +839,28 @@
       if (band && r.priceBand !== band) {
         return false;
       }
-      if (size && r.sizeSystem !== size) {
+      if (sizeBucket && r.sizeBucket !== sizeBucket) {
+        return false;
+      }
+      if (promo === "buy5" && !r.promoBuy5) {
+        return false;
+      }
+      if (promo === "bottle" && !r.promoBottle) {
+        return false;
+      }
+      if (promo === "none") {
+        const promos = r.raw.combosAndPromos;
+        if (Array.isArray(promos) && promos.length > 0) {
+          return false;
+        }
+      }
+      if (topping && r.toppingKind !== topping) {
+        return false;
+      }
+      if (bilingual === "yes" && !r.isBilingual) {
+        return false;
+      }
+      if (bilingual === "no" && r.isBilingual) {
         return false;
       }
       if (pendingOnly && r.pendingCount === 0) {
@@ -701,6 +889,18 @@
         case "priceMin":
           va = a.priceMin;
           vb = b.priceMin;
+          break;
+        case "priceMax":
+          va = a.priceMax;
+          vb = b.priceMax;
+          break;
+        case "categoryCount":
+          va = a.categoryCount;
+          vb = b.categoryCount;
+          break;
+        case "sizeBucket":
+          va = a.sizeBucket;
+          vb = b.sizeBucket;
           break;
         case "pending":
           va = a.pendingCount;
@@ -784,15 +984,28 @@
           r.itemCount === null
             ? '<span class="tag-pending">待確認</span>'
             : escapeHtml(String(r.itemCount));
-        return `<tr data-id="${escapeHtml(r.id)}">
+        const nameCell =
+          r.raw.brandNameConfirmed === false
+            ? `${formatWithPendingTags(r.name)} <span class="tag-pending">品牌待確認</span>`
+            : formatWithPendingTags(r.name);
+        const bilingualTag = r.isBilingual ? ' <span class="tag-muted">雙語</span>' : "";
+        const minCell =
+          r.priceMin === null
+            ? '<span class="tag-pending">待確認</span>'
+            : escapeHtml(String(r.priceMin));
+        const maxCell =
+          r.priceMax === null
+            ? '<span class="tag-pending">待確認</span>'
+            : escapeHtml(String(r.priceMax));
+        return `<tr data-id="${escapeHtml(r.id)}" class="row-brand">
           <td class="col-check"><input type="checkbox" class="compare-check" data-id="${escapeHtml(r.id)}" ${checked} ${disabled} aria-label="選取 ${escapeHtml(r.name)} 比較"/></td>
-          <td>${formatWithPendingTags(r.name)}</td>
+          <td>${nameCell}${bilingualTag}</td>
           <td class="num">${itemCell}</td>
-          <td><span class="cell-truncate" title="${escapeHtml(r.category)}">${formatWithPendingTags(r.category)}</span></td>
-          <td><span class="cell-truncate" title="${escapeHtml(r.sizeSystem)}">${formatWithPendingTags(r.sizeSystem)}</span></td>
+          <td class="num">${r.categoryCount}</td>
+          <td title="${escapeHtml(r.sizeSystem)}">${formatWithPendingTags(r.sizeBucket)}</td>
           <td><span class="cell-truncate" title="${escapeHtml(r.customization)}">${formatWithPendingTags(r.customization)}</span></td>
-          <td>${formatWithPendingTags(r.priceBand)}</td>
-          <td class="num">${formatPriceCell(r)}</td>
+          <td class="num">${minCell}</td>
+          <td class="num">${maxCell}</td>
           <td class="num">${r.pendingCount > 0 ? `<span class="tag-pending">${r.pendingCount}</span>` : "0"}</td>
           <td class="col-action"><button type="button" class="btn-text btn-detail" data-id="${escapeHtml(r.id)}">檢視</button></td>
         </tr>`;
@@ -825,16 +1038,31 @@
           const hi = r.priceMax ?? r.priceMin;
           price = `${lo} – ${hi}`;
         }
+        const b = r.raw;
+        const promos = Array.isArray(b.combosAndPromos)
+          ? b.combosAndPromos.map((p) => asDisplayString(p)).join("、")
+          : "—";
+        const icons = Array.isArray(b.iconsAndAnnotations)
+          ? b.iconsAndAnnotations.map((p) => asDisplayString(p)).join("、")
+          : "—";
+        const highlights = Array.isArray(b.architecturalHighlights)
+          ? b.architecturalHighlights.map((p) => asDisplayString(p)).join("；")
+          : "—";
+        const pricePresentation = isObject(b.priceRange)
+          ? asDisplayString(b.priceRange.presentation)
+          : "—";
         return `<article class="compare-card">
           <h3>${formatWithPendingTags(r.name)}</h3>
           <dl>
-            <dt>品項數</dt><dd>${formatWithPendingTags(items)}</dd>
             <dt>分類架構</dt><dd>${formatWithPendingTags(r.category)}</dd>
-            <dt>尺寸系統</dt><dd>${formatWithPendingTags(r.sizeSystem)}</dd>
-            <dt>客製化</dt><dd>${formatWithPendingTags(r.customization)}</dd>
-            <dt>價格帶</dt><dd>${formatWithPendingTags(r.priceBand)}</dd>
-            <dt>價格區間</dt><dd>${price}</dd>
-            <dt>待確認標記數</dt><dd>${r.pendingCount}</dd>
+            <dt>品項數</dt><dd>${formatWithPendingTags(items)}（${r.categoryCount} 分類）</dd>
+            <dt>規格容量</dt><dd>${formatWithPendingTags(r.sizeSystem)}</dd>
+            <dt>價格呈現</dt><dd>${formatWithPendingTags(pricePresentation)}（${price}）</dd>
+            <dt>甜度／冰量</dt><dd>${formatWithPendingTags(r.customization)}</dd>
+            <dt>促銷規則</dt><dd>${formatWithPendingTags(promos)}</dd>
+            <dt>圖示標示</dt><dd>${formatWithPendingTags(icons)}</dd>
+            <dt>架構特色</dt><dd>${formatWithPendingTags(highlights)}</dd>
+            <dt>待確認</dt><dd>${r.pendingCount}</dd>
           </dl>
           <button type="button" class="btn-text btn-detail" data-id="${escapeHtml(r.id)}">完整詳情</button>
         </article>`;
@@ -886,57 +1114,93 @@
    * @param {BrandRow} row
    */
   function buildDrawerContent(row) {
+    const b = row.raw;
     const blocks = [];
-    const fieldLabels = [
-      ["categoryStructure", "分類架構"],
-      ["category_structure", "分類架構"],
-      ["categories", "分類"],
-      ["sizeSystem", "尺寸系統"],
-      ["size_system", "尺寸系統"],
-      ["customization", "客製化"],
-      ["priceBand", "價格帶"],
-      ["price_band", "價格帶"],
-      ["priceRange", "價格區間"],
-      ["notes", "備註"],
-      ["note", "備註"],
-    ];
 
-    const shown = new Set();
-    for (const [key, label] of fieldLabels) {
-      if (key in row.raw && !shown.has(label)) {
-        shown.add(label);
-        blocks.push(renderDetailBlock(label, row.raw[key]));
-      }
+    if (b.menuVersionOrStore) {
+      blocks.push(renderDetailBlock("門市／版本", b.menuVersionOrStore));
+    }
+    if (b.visualFeatures) {
+      blocks.push(renderDetailBlock("圖面特徵", b.visualFeatures));
     }
 
-    const items = pickFirst(row.raw, ["items", "menuItems", "menu_items", "products"]);
-    if (Array.isArray(items) && items.length > 0) {
-      const lis = items
-        .slice(0, 80)
-        .map((item) => {
-          if (isObject(item)) {
-            const nm = asDisplayString(item.name ?? item.item ?? item.title ?? item["品項"]);
-            const extra = Object.entries(item)
-              .filter(([k]) => !["name", "item", "title", "品項"].includes(k))
-              .map(([k, v]) => `${k}: ${asDisplayString(v)}`)
-              .join("；");
-            return `<li>${formatWithPendingTags(nm)}${extra ? ` — ${formatWithPendingTags(extra)}` : ""}</li>`;
+    const cats = b.categories;
+    if (Array.isArray(cats) && cats.length > 0) {
+      const maxCat = Math.max(
+        ...cats.map((c) => (isObject(c) ? parseNumber(c.itemCount) ?? 0 : 0)),
+        1
+      );
+      const bars = cats
+        .map((c) => {
+          if (!isObject(c)) {
+            return "";
           }
-          return `<li>${formatWithPendingTags(asDisplayString(item))}</li>`;
+          const nm = asDisplayString(c.name);
+          const cnt = parseNumber(c.itemCount) ?? 0;
+          const notes = c.notes ? asDisplayString(c.notes) : "";
+          return `<div class="cat-bar">
+            <div class="cat-bar-head"><span>${formatWithPendingTags(nm)}</span><span>${cnt}</span></div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${(cnt / maxCat) * 100}%"></div></div>
+            ${notes ? `<p class="kpi-sub">${formatWithPendingTags(notes)}</p>` : ""}
+          </div>`;
         })
         .join("");
-      const more =
-        items.length > 80
-          ? `<p class="kpi-sub">其餘 ${items.length - 80} 筆請見下方原始 JSON</p>`
-          : "";
       blocks.push(
-        `<section class="detail-block"><h3>品項列表（${items.length}）</h3><ul class="item-list">${lis}</ul>${more}</section>`
+        `<section class="detail-block"><h3>分類與品項數</h3><div class="cat-bars">${bars}</div></section>`
       );
     }
 
-    blocks.push(
-      `<section class="detail-block"><h3>原始資料（JSON）</h3><pre class="detail-pre">${escapeHtml(JSON.stringify(row.raw, null, 2))}</pre></section>`
-    );
+    if (b.sugarOptions !== undefined) {
+      blocks.push(renderDetailBlock("甜度", b.sugarOptions));
+    }
+    if (b.iceAndTempOptions !== undefined) {
+      blocks.push(renderDetailBlock("冰量／溫度", b.iceAndTempOptions));
+    }
+    if (b.toppingsAndCustomizations !== undefined) {
+      blocks.push(renderDetailBlock("加料與客製", b.toppingsAndCustomizations));
+    }
+    if (Array.isArray(b.combosAndPromos)) {
+      blocks.push(
+        `<section class="detail-block"><h3>促銷規則</h3><ul class="item-list">${b.combosAndPromos
+          .map((p) => `<li>${formatWithPendingTags(asDisplayString(p))}</li>`)
+          .join("")}</ul></section>`
+      );
+    }
+    if (Array.isArray(b.iconsAndAnnotations)) {
+      blocks.push(
+        `<section class="detail-block"><h3>圖示系統</h3><ul class="item-list">${b.iconsAndAnnotations
+          .map((p) => `<li>${formatWithPendingTags(asDisplayString(p))}</li>`)
+          .join("")}</ul></section>`
+      );
+    }
+    if (Array.isArray(b.architecturalHighlights)) {
+      blocks.push(
+        `<section class="detail-block"><h3>架構特色</h3><ul class="item-list">${b.architecturalHighlights
+          .map((p) => `<li>${formatWithPendingTags(asDisplayString(p))}</li>`)
+          .join("")}</ul></section>`
+      );
+    }
+
+    const pendingItems = [];
+    if (Array.isArray(b.pending)) {
+      pendingItems.push(...b.pending.map((p) => asDisplayString(p)));
+    }
+    if (b.brandNameConfirmed === false) {
+      pendingItems.push("品牌名稱未印在圖上");
+    }
+    if (pendingItems.length > 0) {
+      blocks.push(
+        `<section class="detail-block"><h3>待確認清單</h3><ul class="item-list">${pendingItems
+          .map((p) => `<li><span class="tag-pending">待確認</span> ${formatWithPendingTags(p)}</li>`)
+          .join("")}</ul></section>`
+      );
+    }
+
+  if (blocks.length === 0) {
+      blocks.push(
+        `<section class="detail-block"><h3>原始資料</h3><pre class="detail-pre">${escapeHtml(JSON.stringify(b, null, 2))}</pre></section>`
+      );
+    }
 
     return blocks.join("");
   }
@@ -953,7 +1217,10 @@
   function bindEvents() {
     els.filterSearch?.addEventListener("input", refreshViews);
     els.filterPriceBand?.addEventListener("change", refreshViews);
-    els.filterSizeSystem?.addEventListener("change", refreshViews);
+    els.filterSizeBucket?.addEventListener("change", refreshViews);
+    els.filterPromo?.addEventListener("change", refreshViews);
+    els.filterTopping?.addEventListener("change", refreshViews);
+    els.filterBilingual?.addEventListener("change", refreshViews);
     els.filterPendingOnly?.addEventListener("change", refreshViews);
 
     els.brandsTable?.addEventListener("click", (ev) => {
@@ -979,6 +1246,23 @@
       const detailBtn = target.closest(".btn-detail");
       if (detailBtn instanceof HTMLElement) {
         const id = detailBtn.getAttribute("data-id");
+        if (id) {
+          openDrawer(id);
+        }
+      }
+    });
+
+    els.brandsTbody?.addEventListener("click", (ev) => {
+      const target = ev.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+      if (target.closest(".compare-check") || target.closest(".btn-detail")) {
+        return;
+      }
+      const tr = target.closest("tr.row-brand");
+      if (tr instanceof HTMLElement) {
+        const id = tr.getAttribute("data-id");
         if (id) {
           openDrawer(id);
         }
