@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>飲料菜單架構比對 · 通用模板規格</title>
+    <title>飲料菜單架構比對 · 模板規格 · 視覺架構</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,6 +39,15 @@
             data-view="template"
           >
             通用菜單模板規格
+          </button>
+          <button
+            type="button"
+            id="tab-visual"
+            class="view-tab"
+            aria-selected="false"
+            data-view="visual"
+          >
+            菜單視覺架構比對
           </button>
         </nav>
       </div>
@@ -214,9 +223,85 @@
       </section>
     </main>
 
+    <main
+      id="view-visual"
+      class="main view-panel"
+      hidden
+      aria-labelledby="visual-heading"
+    >
+      <header class="template-hero visual-hero">
+        <h2 id="visual-heading">菜單視覺架構比對</h2>
+        <div id="visual-meta" class="template-meta"></div>
+      </header>
+
+      <section class="template-section" aria-label="視覺版型原型">
+        <h3 class="section-title">5 種視覺版型原型（點擊篩選品牌）</h3>
+        <p class="filter-hint">點選任一版型卡片，下方 14 品牌列表會依該版型篩選；再點一次可取消。</p>
+        <div id="visual-archetypes" class="archetype-grid"></div>
+      </section>
+
+      <section
+        id="visual-brands-section"
+        class="template-section"
+        aria-label="品牌視覺架構"
+      >
+        <div class="template-module-toolbar">
+          <div>
+            <h3 class="section-title">14 品牌視覺架構</h3>
+            <p id="visual-result-count" class="filter-hint"></p>
+          </div>
+          <div class="template-filters visual-filters">
+            <label class="search-wrap">
+              <span class="sr-only">搜尋品牌或視覺關鍵字</span>
+              <input
+                type="search"
+                id="visual-search"
+                placeholder="搜尋品牌、配色、版型特徵…"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              視覺版型
+              <select id="visual-filter-archetype">
+                <option value="">全部 A～E</option>
+                <option value="A">A 高密度多欄速查型</option>
+                <option value="B">B 品牌形象側欄＋實拍導購型</option>
+                <option value="C">C 極簡留白文青型</option>
+                <option value="D">D 插畫與活潑機能型</option>
+                <option value="E">E 大字三欄清爽型</option>
+              </select>
+            </label>
+            <label>
+              版面方向
+              <select id="visual-filter-orientation">
+                <option value="">全部</option>
+                <option value="直式">直式</option>
+                <option value="橫式">橫式</option>
+              </select>
+            </label>
+            <label>
+              圖片使用
+              <select id="visual-filter-imagery">
+                <option value="">全部</option>
+                <option value="photo">有實拍</option>
+                <option value="illustration">插畫</option>
+                <option value="text">純文字</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="visual-brands" class="visual-brand-grid"></div>
+      </section>
+
+      <section class="template-section" aria-label="視覺設計模式摘要">
+        <h3 class="section-title">跨品牌視覺設計模式摘要</h3>
+        <div id="visual-patterns" class="pattern-grid"></div>
+      </section>
+    </main>
+
     <footer class="site-footer">
       <p>
-        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>
+        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>
         · 靜態比對頁，不修改原始資料
       </p>
     </footer>
@@ -239,6 +324,7 @@
   </aside>
 
     <script src="template.js" defer></script>
+    <script src="visual.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

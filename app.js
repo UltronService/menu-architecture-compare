@@ -1327,41 +1327,45 @@
 
   /** @type {boolean} */
   let templateLoaded = false;
+  /** @type {boolean} */
+  let visualLoaded = false;
+
+  /** @type {Record<string, string>} */
+  const VIEW_TITLES = {
+    compare: "跨品牌飲料菜單架構比對",
+    template: "通用飲料菜單管理模板規格",
+    visual: "菜單視覺架構比對",
+  };
 
   /**
-   * @param {"compare" | "template"} view
+   * @param {"compare" | "template" | "visual"} view
    */
   function switchView(view) {
-    const comparePanel = document.getElementById("view-compare");
-    const templatePanel = document.getElementById("view-template");
-    const tabCompare = document.getElementById("tab-compare");
-    const tabTemplate = document.getElementById("tab-template");
     const pageTitle = document.getElementById("page-title");
-    const isCompare = view === "compare";
+    const viewIds = ["compare", "template", "visual"];
 
-    if (comparePanel) {
-      comparePanel.hidden = !isCompare;
-      comparePanel.classList.toggle("view-panel--active", isCompare);
-    }
-    if (templatePanel) {
-      templatePanel.hidden = isCompare;
-      templatePanel.classList.toggle("view-panel--active", !isCompare);
-    }
-    if (tabCompare) {
-      tabCompare.classList.toggle("view-tab--active", isCompare);
-      tabCompare.setAttribute("aria-selected", isCompare ? "true" : "false");
-    }
-    if (tabTemplate) {
-      tabTemplate.classList.toggle("view-tab--active", !isCompare);
-      tabTemplate.setAttribute("aria-selected", !isCompare ? "true" : "false");
-    }
-    if (pageTitle) {
-      pageTitle.textContent = isCompare
-        ? "跨品牌飲料菜單架構比對"
-        : "通用飲料菜單管理模板規格";
+    viewIds.forEach((id) => {
+      const panel = document.getElementById(`view-${id}`);
+      const tab = document.getElementById(`tab-${id}`);
+      const active = id === view;
+      if (panel) {
+        panel.hidden = !active;
+        panel.classList.toggle("view-panel--active", active);
+      }
+      if (tab) {
+        tab.classList.toggle("view-tab--active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      }
+    });
+
+    if (pageTitle && VIEW_TITLES[view]) {
+      pageTitle.textContent = VIEW_TITLES[view];
     }
     if (view === "template" && !templateLoaded) {
       void ensureTemplateView();
+    }
+    if (view === "visual" && !visualLoaded) {
+      void ensureVisualView();
     }
   }
 
@@ -1369,8 +1373,8 @@
     document.querySelectorAll(".view-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const view = btn.getAttribute("data-view");
-        if (view === "compare" || view === "template") {
-          switchView(view);
+        if (view === "compare" || view === "template" || view === "visual") {
+          switchView(/** @type {"compare" | "template" | "visual"} */ (view));
         }
       });
     });
@@ -1387,6 +1391,21 @@
       templateLoaded = true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "模板規格載入失敗";
+      showFatal(msg);
+    }
+  }
+
+  async function ensureVisualView() {
+    const api = window.MenuVisualView;
+    if (!api || visualLoaded) {
+      return;
+    }
+    try {
+      const data = await api.fetchVisualArchitecture();
+      api.renderVisualView(data);
+      visualLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "視覺架構資料載入失敗";
       showFatal(msg);
     }
   }

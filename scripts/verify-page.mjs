@@ -1,16 +1,30 @@
 import { chromium, devices } from "playwright";
 import { mkdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 
 const base = "http://127.0.0.1:8080/";
 const outDir = "/opt/cursor/artifacts";
+const repoRoot = new URL("../", import.meta.url).pathname;
 
 const consoleErrors = [];
+
+async function assertJsonFiles() {
+  const files = [
+    "data/brands.json",
+    "data/universal-template-spec.json",
+    "data/visual-architecture.json",
+  ];
+  for (const rel of files) {
+    const raw = await readFile(`${repoRoot}${rel}`, "utf8");
+    JSON.parse(raw);
+  }
+}
 
 /**
  * @param {import('playwright').Browser} browser
  * @param {string} name
  * @param {import('playwright').BrowserContextOptions} options
- * @param {'compare' | 'template'} mode
+ * @param {'compare' | 'template' | 'visual'} mode
  */
 async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
@@ -50,7 +64,7 @@ async function runViewport(browser, name, options, mode) {
       path: `${outDir}/verify-${name}.png`,
       fullPage: true,
     });
-  } else {
+  } else if (mode === "template") {
     await page.click("#tab-template");
     await page.waitForSelector("#view-template:not([hidden])", {
       timeout: 10000,
@@ -79,10 +93,45 @@ async function runViewport(browser, name, options, mode) {
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
     });
+  } else {
+    await page.click("#tab-visual");
+    await page.waitForSelector("#view-visual:not([hidden])", { timeout: 10000 });
+    await page.waitForSelector("#visual-archetypes .archetype-card", {
+      timeout: 15000,
+    });
+    const archCount = await page.locator("#visual-archetypes .archetype-card").count();
+    if (archCount !== 5) {
+      throw new Error(`${name}: expected 5 archetypes, got ${archCount}`);
+    }
+    await page.locator('.archetype-card[data-archetype-id="D"]').click();
+    await page.waitForTimeout(300);
+    const filtered = await page.locator("#visual-brands .visual-brand-card").count();
+    if (filtered !== 4) {
+      throw new Error(`${name}: expected 4 D archetype brands, got ${filtered}`);
+    }
+    await page.fill("#visual-search", "漸層");
+    await page.waitForTimeout(250);
+    await page.selectOption("#visual-filter-orientation", "橫式");
+    await page.waitForTimeout(200);
+    await page.locator("#visual-patterns .pattern-table").first().waitFor({
+      timeout: 8000,
+    });
+    await page.click("#tab-compare");
+    await page.waitForSelector("#view-compare:not([hidden])", { timeout: 8000 });
+    await page.click("#tab-visual");
+    await page.waitForSelector("#visual-brands .visual-brand-card", { timeout: 10000 });
+    const shotName =
+      name === "desktop" ? "verify-visual-desktop" : "verify-visual-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
   }
 
   await context.close();
 }
+
+await assertJsonFiles();
 
 const browser = await chromium.launch();
 try {
@@ -101,6 +150,13 @@ try {
     "template"
   );
   await runViewport(browser, "mobile", devices["iPhone 13"], "template");
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1280, height: 900 } },
+    "visual"
+  );
+  await runViewport(browser, "mobile", devices["iPhone 13"], "visual");
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
     process.exit(1);
