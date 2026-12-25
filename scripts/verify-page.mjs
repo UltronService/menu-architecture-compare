@@ -13,6 +13,7 @@ async function assertJsonFiles() {
     "data/brands.json",
     "data/universal-template-spec.json",
     "data/visual-architecture.json",
+    "data/data-structure-compare.json",
   ];
   for (const rel of files) {
     const raw = await readFile(`${repoRoot}${rel}`, "utf8");
@@ -24,7 +25,7 @@ async function assertJsonFiles() {
  * @param {import('playwright').Browser} browser
  * @param {string} name
  * @param {import('playwright').BrowserContextOptions} options
- * @param {'compare' | 'template' | 'visual'} mode
+ * @param {'compare' | 'template' | 'visual' | 'datastructure'} mode
  */
 async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
@@ -93,7 +94,7 @@ async function runViewport(browser, name, options, mode) {
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
     });
-  } else {
+  } else if (mode === "visual") {
     await page.click("#tab-visual");
     await page.waitForSelector("#view-visual:not([hidden])", { timeout: 10000 });
     await page.waitForSelector("#visual-archetypes .archetype-card", {
@@ -122,6 +123,41 @@ async function runViewport(browser, name, options, mode) {
     await page.waitForSelector("#visual-brands .visual-brand-card", { timeout: 10000 });
     const shotName =
       name === "desktop" ? "verify-visual-desktop" : "verify-visual-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
+  } else {
+    await page.click("#tab-datastructure");
+    await page.waitForSelector("#view-datastructure:not([hidden])", {
+      timeout: 10000,
+    });
+    await page.waitForSelector("#ds-types .ds-type-card", { timeout: 15000 });
+    const typeCount = await page.locator("#ds-types .ds-type-card").count();
+    if (typeCount !== 4) {
+      throw new Error(`${name}: expected 4 structure types, got ${typeCount}`);
+    }
+    await page.locator('.ds-type-card[data-type-id="B"]').click();
+    await page.waitForTimeout(300);
+    const matrixRows = await page.locator("#ds-matrix-tbody tr").count();
+    if (matrixRows !== 4) {
+      throw new Error(`${name}: expected 4 type-B matrix rows, got ${matrixRows}`);
+    }
+    await page.fill("#ds-search", "加料");
+    await page.waitForTimeout(250);
+    await page.selectOption("#ds-filter-pricing", "ml");
+    await page.waitForTimeout(200);
+    await page.locator("#ds-brands .ds-brand-card").first().waitFor({
+      timeout: 8000,
+    });
+    await page.click("#tab-compare");
+    await page.waitForSelector("#view-compare:not([hidden])", { timeout: 8000 });
+    await page.click("#tab-datastructure");
+    await page.waitForSelector("#ds-matrix-tbody tr", { timeout: 10000 });
+    const shotName =
+      name === "desktop"
+        ? "verify-datastructure-desktop"
+        : "verify-datastructure-mobile";
     await page.screenshot({
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
@@ -157,6 +193,13 @@ try {
     "visual"
   );
   await runViewport(browser, "mobile", devices["iPhone 13"], "visual");
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1280, height: 900 } },
+    "datastructure"
+  );
+  await runViewport(browser, "mobile", devices["iPhone 13"], "datastructure");
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
     process.exit(1);

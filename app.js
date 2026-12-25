@@ -1329,20 +1329,23 @@
   let templateLoaded = false;
   /** @type {boolean} */
   let visualLoaded = false;
+  /** @type {boolean} */
+  let dataStructureLoaded = false;
 
   /** @type {Record<string, string>} */
   const VIEW_TITLES = {
     compare: "跨品牌飲料菜單架構比對",
     template: "通用飲料菜單管理模板規格",
     visual: "菜單視覺架構比對",
+    datastructure: "菜單內容資料結構比對",
   };
 
   /**
-   * @param {"compare" | "template" | "visual"} view
+   * @param {"compare" | "template" | "visual" | "datastructure"} view
    */
   function switchView(view) {
     const pageTitle = document.getElementById("page-title");
-    const viewIds = ["compare", "template", "visual"];
+    const viewIds = ["compare", "template", "visual", "datastructure"];
 
     viewIds.forEach((id) => {
       const panel = document.getElementById(`view-${id}`);
@@ -1367,14 +1370,24 @@
     if (view === "visual" && !visualLoaded) {
       void ensureVisualView();
     }
+    if (view === "datastructure" && !dataStructureLoaded) {
+      void ensureDataStructureView();
+    }
   }
 
   function bindViewTabs() {
     document.querySelectorAll(".view-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const view = btn.getAttribute("data-view");
-        if (view === "compare" || view === "template" || view === "visual") {
-          switchView(/** @type {"compare" | "template" | "visual"} */ (view));
+        if (
+          view === "compare" ||
+          view === "template" ||
+          view === "visual" ||
+          view === "datastructure"
+        ) {
+          switchView(
+            /** @type {"compare" | "template" | "visual" | "datastructure"} */ (view)
+          );
         }
       });
     });
@@ -1406,6 +1419,21 @@
       visualLoaded = true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "視覺架構資料載入失敗";
+      showFatal(msg);
+    }
+  }
+
+  async function ensureDataStructureView() {
+    const api = window.MenuDataStructureView;
+    if (!api || dataStructureLoaded) {
+      return;
+    }
+    try {
+      const data = await api.fetchDataStructureCompare();
+      api.renderDataStructureView(data);
+      dataStructureLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "資料結構比對載入失敗";
       showFatal(msg);
     }
   }
