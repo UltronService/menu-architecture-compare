@@ -1,0 +1,3006 @@
+{
+  "title": "通用飲料菜單管理系統模板規格",
+  "generatedAt": "2026-12-25 Asia/Taipei",
+  "source": "/workspace/menu-analysis/brands-analysis.json",
+  "sourceNote": "只依據 14 個品牌的菜單架構資料。未參考 guiji-menu-cms。未編造品項、價格或規則。",
+  "brandCount": 14,
+  "brands": [
+    {
+      "id": "coco",
+      "name": "CoCo都可",
+      "nameConfirmed": true,
+      "totalItems": 38,
+      "sizeSystem": "依分類不同"
+    },
+    {
+      "id": "tm",
+      "name": "茶の魔手",
+      "nameConfirmed": true,
+      "totalItems": 165,
+      "sizeSystem": "中 / 大"
+    },
+    {
+      "id": "by",
+      "name": "八曜和茶",
+      "nameConfirmed": true,
+      "totalItems": 55,
+      "sizeSystem": "單一規格為主"
+    },
+    {
+      "id": "dz",
+      "name": "得正",
+      "nameConfirmed": true,
+      "totalItems": 24,
+      "sizeSystem": "M 中杯 16oz / L 大杯 22oz"
+    },
+    {
+      "id": "qx",
+      "name": "清心福全",
+      "nameConfirmed": true,
+      "totalItems": 95,
+      "sizeSystem": "M / L，部分分類只有 L"
+    },
+    {
+      "id": "w50",
+      "name": "50嵐",
+      "nameConfirmed": true,
+      "totalItems": 54,
+      "sizeSystem": "M / L"
+    },
+    {
+      "id": "ug",
+      "name": "待確認（UG 奶茶）",
+      "nameConfirmed": false,
+      "totalItems": 26,
+      "sizeSystem": "依分類不同"
+    },
+    {
+      "id": "city",
+      "name": "CITY MILK",
+      "nameConfirmed": true,
+      "totalItems": 36,
+      "sizeSystem": "單一規格"
+    },
+    {
+      "id": "xu",
+      "name": "序",
+      "nameConfirmed": true,
+      "totalItems": 31,
+      "sizeSystem": "M / L"
+    },
+    {
+      "id": "ms",
+      "name": "迷客夏",
+      "nameConfirmed": true,
+      "totalItems": 49,
+      "sizeSystem": "M / L，部分分類只有 L"
+    },
+    {
+      "id": "gj",
+      "name": "龜記",
+      "nameConfirmed": true,
+      "totalItems": 38,
+      "sizeSystem": "單一規格"
+    },
+    {
+      "id": "avo",
+      "name": "待確認（酪梨奶蓋／玉露青茶）",
+      "nameConfirmed": false,
+      "totalItems": 39,
+      "sizeSystem": "依分類不同"
+    },
+    {
+      "id": "mg",
+      "name": "麻古茶坊",
+      "nameConfirmed": true,
+      "totalItems": 46,
+      "sizeSystem": "L / 瓶，部分 M"
+    },
+    {
+      "id": "xc",
+      "name": "鮮茶道 Presotea",
+      "nameConfirmed": true,
+      "totalItems": 64,
+      "sizeSystem": "L / 瓶"
+    }
+  ],
+  "designPrinciples": [
+    "每個品牌一份獨立設定，對應一個獨立管理後台。",
+    "規格欄、甜度、冰量、加料與標籤都由品牌自行設定，不寫死在程式裡。",
+    "設定套用順序：品項優先於分類，分類優先於品牌。",
+    "看不清或未印出的資料標為待確認，不用推測值補上。"
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "number": 1,
+      "name": "品牌基本設定",
+      "purpose": "設定一個品牌後台的基本資料。每個品牌各自獨立一份設定。",
+      "fields": [
+        {
+          "id": "brand.name",
+          "name": "品牌名稱",
+          "level": "品牌",
+          "required": "必填",
+          "description": "顯示在後台與菜單上的品牌名稱。圖面沒有印品牌名稱時，先填「待確認」，並請負責人確認。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "圖面印有品牌名稱"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "圖面沒有品牌名稱或 Logo，特徵是 UG 奶茶、三窨十五茉"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "圖面沒有品牌名稱或 Logo，特徵是酪梨奶蓋、玉露青茶"
+            }
+          ],
+          "pending": [
+            "2 個品牌名稱待確認",
+            "CITY MILK 是否即「都可」待確認"
+          ]
+        },
+        {
+          "id": "brand.nameConfirmed",
+          "name": "品牌名稱已確認",
+          "level": "品牌",
+          "required": "必填",
+          "description": "標記品牌名稱是否已由負責人確認。未確認的品牌不可對外發布正式名稱。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "12 個品牌",
+              "evidence": "品牌名稱已確認"
+            },
+            {
+              "brand": "待確認（UG 奶茶）、待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "品牌名稱未確認"
+            }
+          ]
+        },
+        {
+          "id": "brand.versionOrStore",
+          "name": "版本／門市標記",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄菜單版本日期、門市名稱或聯名資訊。",
+          "applicableBrandCount": 10,
+          "applicableBrands": [
+            "CoCo都可",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "延平店（含地址與電話）"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "9 March 2026"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "2026.08.25 V1版"
+            },
+            {
+              "brand": "CITY MILK",
+              "evidence": "SEP.2026"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "2026-11-11"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "聯名 貓貓蟲咖波 © 2026"
+            },
+            {
+              "brand": "得正",
+              "evidence": "OOLONG TEA PROJECT"
+            },
+            {
+              "brand": "序",
+              "evidence": "一杯一づく"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "MACU"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "杯身印 Presotea"
+            }
+          ]
+        },
+        {
+          "id": "brand.pageCount",
+          "name": "菜單頁數",
+          "level": "品牌",
+          "required": "選填",
+          "description": "一個品牌可能有多頁菜單。多頁要合併成一份品牌資料。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "2 頁合併"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "2 頁合併"
+            },
+            {
+              "brand": "其餘 12 個品牌",
+              "evidence": "1 頁"
+            }
+          ]
+        },
+        {
+          "id": "brand.bilingualEnabled",
+          "name": "雙語開關",
+          "level": "品牌",
+          "required": "選填",
+          "description": "開啟後，分類與品項可以填英文名。關閉時只顯示中文。",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "中英雙語品名"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "中英雙語"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "中英雙語"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "中英雙語"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "英譯品名"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "英譯品名"
+            }
+          ]
+        },
+        {
+          "id": "brand.serviceNotes",
+          "name": "外送／自取備註",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄外送或自取的文字規則。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "CoCo都可",
+            "50嵐"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "外送飲料不折價、圖片僅供參考"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "熱情外送，熱飲不加價；來店自取盡享有買五送一"
+            }
+          ]
+        },
+        {
+          "id": "brand.infoLinks",
+          "name": "熱量／產地查詢連結或 QR Code",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄菜單上的 QR Code 或查詢入口，並註明用途。",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "CoCo都可",
+            "八曜和茶",
+            "龜記",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "總熱量、總糖量、總咖啡因、茶葉產地表 QR"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "飲品情報 QR"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "QR 加入會員、線上點餐、官方網站"
+            },
+            {
+              "brand": "CoCo都可",
+              "evidence": "線上點單更優惠（QR）"
+            }
+          ]
+        },
+        {
+          "id": "brand.footerNotes",
+          "name": "其他底部說明文字",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄菜單上的一般說明，例如圖片僅供參考、客製需求告知方式。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "個人喜好、先告知服務人員，以方便作業、謝謝"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "圖片僅供參考，請以實物為準"
+            },
+            {
+              "brand": "CoCo都可",
+              "evidence": "圖片僅供參考"
+            }
+          ]
+        },
+        {
+          "id": "brand.pendingFields",
+          "name": "待確認清單",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄圖面看不清或未印出的資料。待確認資料不可用推測值補上。",
+          "applicableBrandCount": 10,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "甜度與冰量選項未印在圖上"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "加料各項加價金額看不清"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "藍色圖示的確切意義未在圖上說明"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M1-R1",
+          "text": "每個品牌一份獨立設定。新增品牌時，不改動既有品牌資料。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M1-R2",
+          "text": "品牌名稱未確認時，顯示「待確認」加圖面特徵，不自行命名。",
+          "required": "必填",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "待確認（UG 奶茶）",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "number": 2,
+      "name": "分類管理與分類層級規則",
+      "purpose": "管理菜單分類。14 個品牌都以單層分類為主。分類可以帶規格與客製限制。",
+      "fields": [
+        {
+          "id": "category.name",
+          "name": "分類名稱",
+          "level": "分類",
+          "required": "必填",
+          "description": "分類的中文名稱。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "50嵐",
+              "evidence": "找好茶、找奶茶、找拿鐵、找新鮮、找冰淇淋"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "16 個分類，品項最多"
+            }
+          ]
+        },
+        {
+          "id": "category.nameEn",
+          "name": "分類英文名",
+          "level": "分類",
+          "required": "選填",
+          "description": "分類的英文名稱。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "得正",
+            "50嵐"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "Original TEA 經典原茶、Double FRUIT 雙果"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "找好茶 FLAVORED TEA"
+            }
+          ]
+        },
+        {
+          "id": "category.sortOrder",
+          "name": "排序",
+          "level": "分類",
+          "required": "必填",
+          "description": "決定分類在菜單上的先後順序。依原始菜單的排列順序設定。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "全部品牌",
+              "evidence": "分類依圖面位置排列"
+            }
+          ]
+        },
+        {
+          "id": "category.description",
+          "name": "分類副標或說明",
+          "level": "分類",
+          "required": "選填",
+          "description": "分類標題旁的補充文字。",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "清心福全",
+            "待確認（UG 奶茶）",
+            "茶の魔手",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "清心福全",
+              "evidence": "鮮奶/拿鐵系列：本店使用台灣小農崙背鮮乳"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "UG 奶茶：內含國產鮮乳"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "調和風味：果茶"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "抹茶系列 NEW"
+            }
+          ]
+        },
+        {
+          "id": "category.priceColumns",
+          "name": "分類預設規格欄",
+          "level": "分類",
+          "required": "選填",
+          "description": "指定這個分類使用哪些規格欄，例如 M／L、只有 L、L／瓶。品項沒有另外設定時，沿用分類設定。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "咖啡標 14oz / L；果粒茶只有 L"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "純茶與果香只有 L；抹茶與奶蓋只有 M"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "多數 L／瓶；咖啡為 M；芝芝為 M／L"
+            }
+          ]
+        },
+        {
+          "id": "category.saleStatus",
+          "name": "限定販售標記",
+          "level": "分類",
+          "required": "選填",
+          "description": "標記分類為限定販售或期間限定。",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "清心福全",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "茶の魔手",
+            "迷客夏",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "清心福全",
+              "evidence": "厚雪奶蓋、益生菌纖維、艾思冰沙系列：限定販售"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "期間限定"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "季節限定；分月份"
+            }
+          ]
+        },
+        {
+          "id": "category.temperatureLimit",
+          "name": "分類冷熱限制",
+          "level": "分類",
+          "required": "選填",
+          "description": "設定整個分類的冷熱規則，例如全區限冷飲、全區可熱飲。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "待確認（UG 奶茶）",
+            "序",
+            "清心福全"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "研選純茶、國產鮮乳、UG 奶茶：皆可熱飲"
+            },
+            {
+              "brand": "序",
+              "evidence": "序・400沫咖啡奶霜：僅限冷飲"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "冬季熱飲系列"
+            }
+          ]
+        },
+        {
+          "id": "category.toppingLimit",
+          "name": "分類加料限制",
+          "level": "分類",
+          "required": "選填",
+          "description": "設定整個分類可否加料，或只能選哪些客製調整。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "待確認（UG 奶茶）",
+            "序",
+            "龜記"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "靜岡抹茶、雲頂奶蓋：固定少冰不可加料"
+            },
+            {
+              "brand": "序",
+              "evidence": "熱飲、果香特調系列不提供加料奶蓋"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "醇萃、奶茶：客製調整限純蜜；小農鮮乳坊：限燕麥奶、純蜜"
+            }
+          ]
+        },
+        {
+          "id": "category.fixedCustomization",
+          "name": "分類固定客製",
+          "level": "分類",
+          "required": "選填",
+          "description": "設定整個分類固定的冰量或甜度。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "得正",
+            "待確認（UG 奶茶）"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "芝士奶蓋：奶蓋固定少冰"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "靜岡抹茶、雲頂奶蓋：固定少冰"
+            }
+          ]
+        },
+        {
+          "id": "category.itemCount",
+          "name": "分類品項數",
+          "level": "分類",
+          "required": "選填（系統自動計算）",
+          "description": "由系統計算分類內的品項數，供比對使用。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "共 24 項，分類最少"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "共 165 項"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M2-R1",
+          "text": "分類預設為單層。模板保留單層分類即可涵蓋 14 個品牌。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M2-R2",
+          "text": "分類層級的限制會套用到分類內所有品項。品項可以另外覆蓋。",
+          "required": "選填",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "得正",
+            "待確認（UG 奶茶）",
+            "序",
+            "龜記"
+          ]
+        },
+        {
+          "id": "M2-R3",
+          "text": "季節限定或期間限定可以用分類標記，也可以用品項標記。",
+          "required": "選填",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "清心福全",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "茶の魔手",
+            "迷客夏",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "number": 3,
+      "name": "品項與彈性規格／計價模型",
+      "purpose": "用品項加「規格欄」的方式，同時包容單一價、M／L、14oz／L、L／瓶、茶乳／乳茶、點心多入組等報價方式。",
+      "fields": [
+        {
+          "id": "item.name",
+          "name": "品名",
+          "level": "品項",
+          "required": "必填",
+          "description": "品項的中文名稱。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "全部品牌",
+              "evidence": "每個品項都有品名"
+            }
+          ]
+        },
+        {
+          "id": "item.nameEn",
+          "name": "品項英文名",
+          "level": "品項",
+          "required": "選填",
+          "description": "品項的英文名稱。品牌開啟雙語開關時才顯示。",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "中英雙語品名"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "英譯品名"
+            }
+          ]
+        },
+        {
+          "id": "item.type",
+          "name": "商品類型",
+          "level": "品項",
+          "required": "必填",
+          "description": "可選：飲品、點心、家庭號、周邊袋瓶。不同類型可以使用不同的規格欄。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "全部品牌",
+              "evidence": "飲品"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "點心厚片 7 項，單一價格 30"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "匠人茶點：酪梨奶蓋泡芙"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "家庭號 169"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "Pro空瓶 30元/個、輕巧環保袋 19元/個、Good袋 5元/個、塑膠袋 1元/個"
+            }
+          ]
+        },
+        {
+          "id": "item.category",
+          "name": "所屬分類",
+          "level": "品項",
+          "required": "必填",
+          "description": "品項所屬的分類。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "全部品牌",
+              "evidence": "品項都列在分類下"
+            }
+          ]
+        },
+        {
+          "id": "item.sortOrder",
+          "name": "品項排序",
+          "level": "品項",
+          "required": "必填",
+          "description": "品項在分類內的順序。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "全部品牌",
+              "evidence": "依圖面排列"
+            }
+          ]
+        },
+        {
+          "id": "item.prices",
+          "name": "規格價格",
+          "level": "品項",
+          "required": "必填",
+          "description": "每個規格欄對應一個價格。沒有販售的規格留空，並在菜單上顯示為不提供。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "缺少的規格以「-」表示"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "價格前有 $"
+            }
+          ]
+        },
+        {
+          "id": "item.description",
+          "name": "品項說明",
+          "level": "品項",
+          "required": "選填",
+          "description": "品項旁的補充文字。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "序",
+            "茶の魔手",
+            "龜記"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "風味說明（前調、後韻）"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "調和風味註明蔬果汁未達10%"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "金萱可食，本身有含糖"
+            }
+          ]
+        },
+        {
+          "id": "sizeSet.columns",
+          "name": "規格欄定義",
+          "level": "品牌／分類",
+          "required": "必填",
+          "description": "品牌先定義可用的規格欄清單。每個規格欄有名稱、類型與容量說明。分類或品項可以選用其中一部分。",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "M 中杯 16oz / L 大杯 22oz"
+            },
+            {
+              "brand": "序",
+              "evidence": "500c.c 為熱飲容量"
+            }
+          ]
+        },
+        {
+          "id": "sizeSet.capacityNote",
+          "name": "容量說明",
+          "level": "規格欄",
+          "required": "選填",
+          "description": "規格欄對應的容量，例如盎司或 c.c.。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "得正",
+            "CoCo都可",
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "中杯 16oz、大杯 22oz"
+            },
+            {
+              "brand": "CoCo都可",
+              "evidence": "咖啡標示 14oz / L 大杯"
+            },
+            {
+              "brand": "序",
+              "evidence": "500c.c 為熱飲容量"
+            }
+          ]
+        },
+        {
+          "id": "item.hotSizeLimit",
+          "name": "熱飲限定規格",
+          "level": "品項／分類",
+          "required": "選填",
+          "description": "熱飲只能使用指定規格時，記錄可用的規格。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "序",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "冷飲 M/L，熱飲 M；熱飲另列價格"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "熱飲僅提供中杯"
+            }
+          ]
+        }
+      ],
+      "pricingModels": [
+        {
+          "id": "P1",
+          "name": "單一價",
+          "how": "只定義 1 個規格欄，例如「單一規格」。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "八曜和茶",
+            "CITY MILK",
+            "龜記"
+          ],
+          "note": "這 3 個品牌以單一規格為主。其他品牌也有部分品項只有單一價格。",
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "每個品項一個價格"
+            },
+            {
+              "brand": "CITY MILK",
+              "evidence": "每個品項只有一個價格"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "name": "M／L（中／大）",
+          "how": "定義 2 個規格欄：M 與 L。",
+          "applicableBrandCount": 9,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "序",
+            "迷客夏",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "note": "茶の魔手使用「中／大」。部分分類只有 L 或只有 M。",
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "M 中杯 16oz / L 大杯 22oz"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "全部分類使用 M、L 兩欄"
+            }
+          ]
+        },
+        {
+          "id": "P3",
+          "name": "14oz／L",
+          "how": "規格欄名稱可以自訂，例如 14oz。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "CoCo都可"
+          ],
+          "note": "只用在咖啡分類。",
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "職人金獎咖啡：標示 14oz / L 大杯"
+            }
+          ]
+        },
+        {
+          "id": "P4",
+          "name": "L／瓶",
+          "how": "定義 2 個規格欄：L 與瓶。瓶是包裝規格，不是容量大小。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "note": "部分分類只有 L。",
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "分類標題旁 L、瓶 兩欄"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "多數 L 與瓶兩欄"
+            }
+          ]
+        },
+        {
+          "id": "P5",
+          "name": "茶乳／乳茶",
+          "how": "規格欄可以代表做法差異，不代表容量。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "八曜和茶"
+          ],
+          "note": "只用在鮮乳定製的部分品項。",
+          "examples": [
+            {
+              "brand": "八曜和茶",
+              "evidence": "鮮乳定製部分品項分茶乳 / 乳茶"
+            }
+          ]
+        },
+        {
+          "id": "P6",
+          "name": "點心多入組（2入／4入／6入）",
+          "how": "規格欄代表數量組合。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "note": "點心類型。",
+          "examples": [
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "酪梨奶蓋泡芙 $85/2入 $170/4入 $255/6入"
+            }
+          ]
+        },
+        {
+          "id": "P7",
+          "name": "家庭號",
+          "how": "家庭號作為獨立規格欄或獨立商品類型，並有自己的價格。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "迷客夏"
+          ],
+          "note": "",
+          "examples": [
+            {
+              "brand": "迷客夏",
+              "evidence": "醇濃綠光鮮奶：家庭號 169"
+            }
+          ]
+        },
+        {
+          "id": "P8",
+          "name": "周邊袋瓶單價",
+          "how": "周邊商品使用單一價，並可記錄單位，例如「個」。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "鮮茶道 Presotea"
+          ],
+          "note": "",
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "Pro空瓶 30元/個"
+            }
+          ]
+        },
+        {
+          "id": "P9",
+          "name": "熱飲另列價格",
+          "how": "同一個規格欄可以依溫度分開記錄價格，或限制熱飲可用規格。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "序"
+          ],
+          "note": "",
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "熱飲另列價格"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M3-R1",
+          "text": "規格欄由品牌自行定義名稱、數量與類型。系統不固定只能有 M 與 L。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M3-R2",
+          "text": "分類可以指定預設規格欄。品項可以覆蓋分類設定。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M3-R3",
+          "text": "品項沒有販售的規格，價格留空。菜單顯示為不提供。",
+          "required": "選填",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "茶の魔手"
+          ]
+        },
+        {
+          "id": "M3-R4",
+          "text": "價格只記錄原始菜單上的數字。看不清的價格標為待確認。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "number": 4,
+      "name": "甜度、冰量與冷熱溫度規則",
+      "purpose": "品牌先設定預設的甜度與冰量表。分類或品項可以覆蓋預設。",
+      "fields": [
+        {
+          "id": "sugar.defaultLevels",
+          "name": "品牌預設甜度段數表",
+          "level": "品牌",
+          "required": "選填（圖面未印時待確認）",
+          "description": "列出品牌可選的甜度段數與名稱。",
+          "applicableBrandCount": 9,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶",
+            "清心福全",
+            "50嵐",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "正常、少糖、半糖、微糖、二分、一分、無糖（7 段）"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "無糖、1分糖、3分糖、5分糖、8分糖（推薦）（5 段）"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "無糖、微糖、半糖、少糖、全糖（5 段）"
+            },
+            {
+              "brand": "CITY MILK",
+              "evidence": "全糖、半糖、1/3糖、不加糖（4 段）"
+            },
+            {
+              "brand": "序",
+              "evidence": "無糖、一分糖、微糖、半糖、少糖、正常（6 段）"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "正常、少糖、半糖、微糖、無糖（5 段）"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "不另外加糖、最少糖、微糖、中糖、少糖、正常（6 段）"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "無糖、一分、三分、半糖、八分、正常（6 段）"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "少糖（8分）、半糖（5分）；其餘待確認"
+            }
+          ],
+          "pending": [
+            "CoCo都可、得正、待確認（UG 奶茶）、待確認（酪梨奶蓋／玉露青茶）、鮮茶道：圖面未列出完整甜度表"
+          ]
+        },
+        {
+          "id": "ice.defaultLevels",
+          "name": "品牌預設冰量段數表",
+          "level": "品牌",
+          "required": "選填（圖面未印時待確認）",
+          "description": "列出品牌可選的冰量段數與名稱。冰量可以和溫度選項放在同一張表。",
+          "applicableBrandCount": 9,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶",
+            "清心福全",
+            "50嵐",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "正常、少冰、微冰、去冰、常溫、熱飲"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "35%冰、五顆冰、完全去冰、溫、熱"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "正常冰、少冰、溫飲、熱飲"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "溫/熱、去冰、微冰、少冰、全冰"
+            },
+            {
+              "brand": "CITY MILK",
+              "evidence": "冰塊（固定冰沙）、微冰（半冰沙）、去冰（冰淇凌口感）、完全去冰"
+            },
+            {
+              "brand": "序",
+              "evidence": "正常、微冰、去冰、熱"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "正常、少冰、微冰、去冰、溫、熱"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "去冰、微冰、少冰、正常"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "去冰、微冰、少冰、正常冰"
+            }
+          ],
+          "pending": [
+            "CoCo都可：圖面未列出冰量選項"
+          ]
+        },
+        {
+          "id": "temperature.options",
+          "name": "冷熱溫度選項",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄可選的溫度，例如常溫、溫、熱。",
+          "applicableBrandCount": 7,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶",
+            "清心福全",
+            "50嵐",
+            "序",
+            "迷客夏",
+            "龜記"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "常溫、熱飲"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "冷飲與熱飲用圓點顏色區分"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "品項旁標冷、熱或冷/熱"
+            }
+          ]
+        },
+        {
+          "id": "custom.fixedSugar",
+          "name": "固定甜度",
+          "level": "分類／品項",
+          "required": "選填",
+          "description": "品項或分類只能使用指定甜度。",
+          "applicableBrandCount": 0,
+          "applicableBrands": [],
+          "examples": [],
+          "note": "本批 14 個品牌的資料中，沒有明確寫出「固定甜度」的案例。欄位保留，預設不啟用。"
+        },
+        {
+          "id": "custom.minSugar",
+          "name": "最低甜度",
+          "level": "品項",
+          "required": "選填",
+          "description": "品項的甜度不能低於指定段數。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "待確認（UG 奶茶）",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "青檸桂蜜最低三分糖"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "職人手作：部分最低甜度 1 分糖"
+            },
+            {
+              "brand": "序",
+              "evidence": "部分品項最低微糖微冰"
+            }
+          ]
+        },
+        {
+          "id": "custom.fixedIce",
+          "name": "固定冰量",
+          "level": "分類／品項",
+          "required": "選填",
+          "description": "品項或分類只能使用指定冰量。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "得正",
+            "待確認（UG 奶茶）"
+          ],
+          "examples": [
+            {
+              "brand": "得正",
+              "evidence": "奶蓋固定少冰"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "靜岡抹茶、雲頂奶蓋固定少冰；青檸桂蜜固定微冰"
+            }
+          ]
+        },
+        {
+          "id": "custom.minIce",
+          "name": "最低冰量",
+          "level": "品項",
+          "required": "選填",
+          "description": "品項的冰量不能低於指定段數。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "部分品項最低微糖微冰"
+            }
+          ]
+        },
+        {
+          "id": "custom.coldOnly",
+          "name": "僅冷飲",
+          "level": "分類／品項",
+          "required": "選填",
+          "description": "品項或分類只能做冷飲。",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "待確認（UG 奶茶）",
+            "序",
+            "迷客夏",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "※ 只提供冷飲"
+            },
+            {
+              "brand": "序",
+              "evidence": "序・400沫咖啡奶霜：僅限冷飲"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "冷飲限定"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "僅提供冷飲圖示"
+            }
+          ]
+        },
+        {
+          "id": "custom.hotAvailable",
+          "name": "可熱飲",
+          "level": "分類／品項",
+          "required": "選填",
+          "description": "品項或分類可以做熱飲。",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "CoCo都可",
+            "得正",
+            "待確認（UG 奶茶）",
+            "鮮茶道 Presotea",
+            "龜記",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "標示為可做熱飲"
+            },
+            {
+              "brand": "得正",
+              "evidence": "可調整為熱飲的品項用圖示標示"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "研選純茶、國產鮮乳、UG 奶茶：皆可熱飲"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "可提供溫熱飲（圖例）"
+            }
+          ]
+        },
+        {
+          "id": "custom.hotSizeLimit",
+          "name": "熱飲限定容量",
+          "level": "品項／分類",
+          "required": "選填",
+          "description": "熱飲只能使用指定容量，例如中杯。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "序",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "冷飲 M/L，熱飲 M"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "熱飲僅提供中杯"
+            }
+          ]
+        },
+        {
+          "id": "custom.hotCupNote",
+          "name": "熱飲杯具說明",
+          "level": "品項",
+          "required": "選填",
+          "description": "熱飲使用特殊杯具時的說明。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "茶の魔手"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "冬季限定註明桂圓紅棗外，其他使用熱飲專用杯"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M4-R1",
+          "text": "套用順序：品項設定優先於分類設定，分類設定優先於品牌預設。",
+          "required": "必填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M4-R2",
+          "text": "甜度與冰量的名稱由品牌自行輸入。系統不固定段數名稱。",
+          "required": "必填",
+          "applicableBrandCount": 9,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶",
+            "清心福全",
+            "50嵐",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "麻古茶坊"
+          ]
+        },
+        {
+          "id": "M4-R3",
+          "text": "圖面沒有印出甜度或冰量表時，欄位保持待確認，不套用其他品牌的表。",
+          "required": "必填",
+          "applicableBrandCount": 5,
+          "applicableBrands": [
+            "CoCo都可",
+            "得正",
+            "待確認（UG 奶茶）",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "鮮茶道 Presotea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "number": 5,
+      "name": "加料與客製調整規則",
+      "purpose": "管理加料、換奶等客製調整，以及它們的價格與限制。",
+      "fields": [
+        {
+          "id": "topping.name",
+          "name": "加料名稱",
+          "level": "加料",
+          "required": "必填（品牌有加料時）",
+          "description": "加料或客製調整的名稱。",
+          "applicableBrandCount": 13,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "珍珠、粉角、布丁、仙草、紫香茶凍、椰果"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "19 種加料"
+            }
+          ],
+          "pending": [
+            "鮮茶道：圖面未列加料價目，待確認"
+          ]
+        },
+        {
+          "id": "topping.singlePrice",
+          "name": "單一價加料",
+          "level": "品牌",
+          "required": "選填",
+          "description": "所有加料同一個加價。",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "CoCo都可",
+            "八曜和茶",
+            "得正",
+            "待確認（UG 奶茶）"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "加好加滿加料區：+10元"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "蜜漬白玉丸 +10元"
+            },
+            {
+              "brand": "得正",
+              "evidence": "+10"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "紅烏龍茶凍、燕麥粒：各 15"
+            }
+          ]
+        },
+        {
+          "id": "topping.tieredPrice",
+          "name": "多階加價加料",
+          "level": "加料",
+          "required": "選填",
+          "description": "每個加料各自設定加價。",
+          "applicableBrandCount": 6,
+          "applicableBrands": [
+            "茶の魔手",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "三階：10元、15元、20元、25元（原文如此記錄）"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "前三項 10；後兩項 15"
+            },
+            {
+              "brand": "序",
+              "evidence": "+10、+10、+15、+30"
+            },
+            {
+              "brand": "龜記",
+              "evidence": "+12、+12、+20、+20"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "+10、+20、+35 三階"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "+30、+10、+10、+10、+20、+20、+35"
+            }
+          ],
+          "pending": [
+            "清心福全：加料各項加價金額看不清",
+            "50嵐：圖面未印加料價格"
+          ]
+        },
+        {
+          "id": "topping.baseSwap",
+          "name": "基地替換（換奶／換燕麥奶／換純蜜）",
+          "level": "加料",
+          "required": "選填",
+          "description": "把飲品的基底換成其他材料，並記錄加價。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "龜記",
+            "CITY MILK"
+          ],
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "燕麥奶 +10，限小農系列；純蜜 +20，限醇萃、奶茶、小農系列"
+            },
+            {
+              "brand": "CITY MILK",
+              "evidence": "奶類品項 +25元 即可升級；So Good 高蛋白燕麥奶 即可升級"
+            }
+          ]
+        },
+        {
+          "id": "topping.freeRule",
+          "name": "免費加料規則",
+          "level": "加料",
+          "required": "選填",
+          "description": "加料不加價的規則。",
+          "applicableBrandCount": 0,
+          "applicableBrands": [],
+          "examples": [],
+          "note": "本批 14 個品牌的資料中，沒有免費加料的案例。欄位保留，預設不啟用。"
+        },
+        {
+          "id": "topping.notAllowed",
+          "name": "不可加料標記",
+          "level": "品牌／分類／品項",
+          "required": "選填",
+          "description": "標記整個品牌、分類或品項不可加料。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "八曜和茶",
+            "待確認（UG 奶茶）",
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "八曜和茶",
+              "evidence": "不提供加料"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "靜岡抹茶、雲頂奶蓋固定少冰不可加料"
+            },
+            {
+              "brand": "序",
+              "evidence": "經典飲品不可加料"
+            }
+          ]
+        },
+        {
+          "id": "topping.categoryAllowList",
+          "name": "依分類限制可選配料",
+          "level": "分類",
+          "required": "選填",
+          "description": "分類只能選指定的加料或客製調整。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "龜記",
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "客製調整依分類限制：限純蜜；限燕麥奶、純蜜"
+            },
+            {
+              "brand": "序",
+              "evidence": "熱飲、果香特調系列不提供加料奶蓋"
+            }
+          ]
+        },
+        {
+          "id": "topping.temperatureLimit",
+          "name": "加料冷熱限制",
+          "level": "加料",
+          "required": "選填",
+          "description": "加料不能用在指定溫度的飲品。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "50嵐",
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "50嵐",
+              "evidence": "加料不提供溫熱飲品，其餘皆可"
+            },
+            {
+              "brand": "序",
+              "evidence": "熱飲、果香特調系列不提供加料奶蓋"
+            }
+          ]
+        },
+        {
+          "id": "topping.flavorChoice",
+          "name": "口味可選",
+          "level": "加料／品項",
+          "required": "選填",
+          "description": "品項可以選擇口味。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "茶の魔手"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "口味可選：原味/紅/伯爵/翡翠/烏龍/烏龍青/烏龍/蕎麥/普洱"
+            }
+          ],
+          "pending": [
+            "資料未寫明此規則適用哪些品項，待確認"
+          ]
+        },
+        {
+          "id": "topping.consultNote",
+          "name": "詢問店員說明",
+          "level": "品牌",
+          "required": "選填",
+          "description": "需要請顧客詢問店員的說明。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "無咖啡因飲品請諮詢店員"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M5-R1",
+          "text": "加料價格記錄在每個加料上。單一價品牌可以把同一個價格套用到全部加料。",
+          "required": "必填（品牌有加料時）",
+          "applicableBrandCount": 10,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "待確認（UG 奶茶）",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊"
+          ]
+        },
+        {
+          "id": "M5-R2",
+          "text": "不可加料可以設在品牌、分類或品項層級。",
+          "required": "選填",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "八曜和茶",
+            "待確認（UG 奶茶）",
+            "序"
+          ]
+        },
+        {
+          "id": "M5-R3",
+          "text": "加料價格看不清或未印出時，標為待確認。",
+          "required": "必填",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "清心福全",
+            "50嵐",
+            "鮮茶道 Presotea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "number": 6,
+      "name": "促銷、優惠與附加商品規則",
+      "purpose": "管理買送優惠、回購瓶折價、星期優惠、外送規則與周邊加購。",
+      "fields": [
+        {
+          "id": "promo.buyFiveGetOne",
+          "name": "買五送一",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄買五送一優惠與適用範圍。",
+          "applicableBrandCount": 4,
+          "applicableBrands": [
+            "茶の魔手",
+            "50嵐",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "全品項優惠・買五送一（部分飲品除外）"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "來店自取盡享有買五送一"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "買5送1"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "全品項飲品 買5送1"
+            }
+          ]
+        },
+        {
+          "id": "promo.exclusion",
+          "name": "買五送一除外條件",
+          "level": "促銷",
+          "required": "選填",
+          "description": "記錄不參加優惠的品項或通路。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "茶の魔手",
+            "50嵐"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "部分飲品除外（資料未列出是哪些飲品）"
+            },
+            {
+              "brand": "50嵐",
+              "evidence": "限來店自取"
+            }
+          ],
+          "pending": [
+            "茶の魔手：除外的飲品清單待確認"
+          ]
+        },
+        {
+          "id": "promo.buyTenGetOne",
+          "name": "買十送一",
+          "level": "品牌",
+          "required": "選填",
+          "description": "記錄買十送一優惠。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "買10送1（限最低價飲品）"
+            }
+          ]
+        },
+        {
+          "id": "promo.bottleReturn",
+          "name": "自備／回購瓶折價",
+          "level": "品牌",
+          "required": "選填",
+          "description": "顧客攜帶指定瓶子回購時的折價。記錄指定瓶子、適用規格與折價金額。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "麻古茶坊",
+              "evidence": "攜帶「麻古美日瓶」回購瓶裝任一飲品現折10元"
+            },
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "持鮮茶道Pro瓶 回購「瓶」裝規格飲品 折20元"
+            }
+          ]
+        },
+        {
+          "id": "promo.weekday",
+          "name": "特定星期優惠",
+          "level": "品牌",
+          "required": "選填",
+          "description": "只在指定星期生效的優惠。記錄星期、品項、規格、甜度、數量與價格。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "每週一健康無糖日 鮮淬茶 L/無糖 任選 3杯 90元"
+            }
+          ]
+        },
+        {
+          "id": "promo.deliveryNoDiscount",
+          "name": "外送不折價規則",
+          "level": "品牌",
+          "required": "選填",
+          "description": "外送不適用折扣的規則。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "CoCo都可"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "外送飲料不折價"
+            }
+          ]
+        },
+        {
+          "id": "promo.deliveryHotNoSurcharge",
+          "name": "外送熱飲不加價",
+          "level": "品牌",
+          "required": "選填",
+          "description": "外送熱飲不加價的說明。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "50嵐"
+          ],
+          "examples": [
+            {
+              "brand": "50嵐",
+              "evidence": "熱情外送，熱飲不加價"
+            }
+          ]
+        },
+        {
+          "id": "promo.onlineOrder",
+          "name": "線上點單優惠",
+          "level": "品牌",
+          "required": "選填",
+          "description": "線上點單的優惠入口。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "CoCo都可"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "線上點單更優惠（QR）"
+            }
+          ],
+          "pending": [
+            "優惠內容未寫明，待確認"
+          ]
+        },
+        {
+          "id": "addon.bottleAndBag",
+          "name": "空瓶與提袋加購",
+          "level": "品牌",
+          "required": "選填",
+          "description": "另外販售的空瓶與提袋，記錄名稱、價格與單位。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "Pro空瓶 30元/個、輕巧環保袋 19元/個、Good袋 5元/個、塑膠袋 1元/個"
+            }
+          ]
+        },
+        {
+          "id": "promo.limitedSale",
+          "name": "限定販售區塊",
+          "level": "分類",
+          "required": "選填",
+          "description": "限定販售的分類區塊。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "清心福全"
+          ],
+          "examples": [
+            {
+              "brand": "清心福全",
+              "evidence": "限定販售區塊"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M6-R1",
+          "text": "每個促銷記錄：類型、適用品項或分類、適用規格、適用通路、除外條件、優惠內容。",
+          "required": "選填",
+          "applicableBrandCount": 5,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "50嵐",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M6-R2",
+          "text": "回購瓶折價只套用在指定規格，例如瓶裝。",
+          "required": "選填",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "number": 7,
+      "name": "圖示、標籤與風味標示系統",
+      "purpose": "管理菜單上的圖示與文字標示。品牌可以自訂標籤名稱與圖示。",
+      "fields": [
+        {
+          "id": "label.recommended",
+          "name": "推薦／人氣排行",
+          "level": "品項",
+          "required": "選填",
+          "description": "標記推薦品項。可以記錄排名。",
+          "applicableBrandCount": 12,
+          "applicableBrands": [
+            "CoCo都可",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "50嵐",
+              "evidence": "推薦、TOP1–TOP5"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "人氣推薦、冬季推薦 TOP 01"
+            },
+            {
+              "brand": "得正",
+              "evidence": "# 茶師推薦"
+            },
+            {
+              "brand": "序",
+              "evidence": "人氣推薦；左側為人氣推薦九宮格"
+            }
+          ]
+        },
+        {
+          "id": "label.caffeineFree",
+          "name": "無咖啡因",
+          "level": "品項／分類",
+          "required": "選填",
+          "description": "標記無咖啡因。",
+          "applicableBrandCount": 7,
+          "applicableBrands": [
+            "CoCo都可",
+            "八曜和茶",
+            "序",
+            "迷客夏",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "無咖啡因文字註記（如日式焙茶、蕎麥冬瓜露）"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "寶石系列（無咖啡因）"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "含咖啡因/無咖啡因"
+            }
+          ]
+        },
+        {
+          "id": "label.freshMilk",
+          "name": "含鮮奶",
+          "level": "品項",
+          "required": "選填",
+          "description": "標記使用鮮奶。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "CoCo都可",
+            "待確認（UG 奶茶）",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "CoCo都可",
+              "evidence": "標示為使用鮮奶"
+            },
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "本產品含鮮奶"
+            },
+            {
+              "brand": "待確認（UG 奶茶）",
+              "evidence": "奶牛圖示（意義待確認）"
+            }
+          ],
+          "pending": [
+            "待確認（UG 奶茶）：奶牛圖示意義待確認"
+          ]
+        },
+        {
+          "id": "label.allergen",
+          "name": "過敏原提示",
+          "level": "品項",
+          "required": "選填",
+          "description": "標記過敏原。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "八曜和茶"
+          ],
+          "examples": [
+            {
+              "brand": "八曜和茶",
+              "evidence": "含有麩質"
+            }
+          ]
+        },
+        {
+          "id": "label.containsSugar",
+          "name": "含糖提示",
+          "level": "品項",
+          "required": "選填",
+          "description": "標記品項本身含糖。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "龜記"
+          ],
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "本身有含糖"
+            }
+          ]
+        },
+        {
+          "id": "label.creamer",
+          "name": "含奶精提示",
+          "level": "品項",
+          "required": "選填",
+          "description": "標記含奶精或鮮奶油。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "50嵐"
+          ],
+          "examples": [
+            {
+              "brand": "50嵐",
+              "evidence": "鮮奶油（圖示）"
+            }
+          ],
+          "note": "資料只記錄「鮮奶油」圖示，沒有寫明「含奶精」。此欄位先保留。"
+        },
+        {
+          "id": "label.seasonal",
+          "name": "季節限定與供應月份",
+          "level": "品項／分類",
+          "required": "選填",
+          "description": "標記季節限定、冬季限定或期間限定。可以記錄供應月份。",
+          "applicableBrandCount": 8,
+          "applicableBrands": [
+            "茶の魔手",
+            "清心福全",
+            "50嵐",
+            "序",
+            "迷客夏",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "季節限定；分月份"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "冬季限定"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "飲中甜品：季節限定"
+            },
+            {
+              "brand": "迷客夏",
+              "evidence": "季節限定"
+            }
+          ],
+          "pending": [
+            "鮮茶道：各月份對應品項未記錄在資料中，待確認"
+          ]
+        },
+        {
+          "id": "label.new",
+          "name": "新品標記",
+          "level": "品項／分類",
+          "required": "選填",
+          "description": "標記新品。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "examples": [
+            {
+              "brand": "待確認（酪梨奶蓋／玉露青茶）",
+              "evidence": "抹茶系列 NEW"
+            }
+          ]
+        },
+        {
+          "id": "label.certification",
+          "name": "認證標記",
+          "level": "分類",
+          "required": "選填",
+          "description": "標記原料認證。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "鮮茶道 Presotea",
+              "evidence": "雨林聯盟認證茶葉"
+            }
+          ]
+        },
+        {
+          "id": "label.recommendedSugarIce",
+          "name": "每杯推薦糖冰",
+          "level": "品項",
+          "required": "選填",
+          "description": "在品項下寫出推薦的糖量與冰量。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "CITY MILK"
+          ],
+          "examples": [
+            {
+              "brand": "CITY MILK",
+              "evidence": "品名下寫推薦糖量與冰量"
+            }
+          ]
+        },
+        {
+          "id": "label.flavorNotes",
+          "name": "風味前後調說明",
+          "level": "品項",
+          "required": "選填",
+          "description": "記錄品項的風味前調與後韻。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "序"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "風味說明（前調、後韻）"
+            }
+          ]
+        },
+        {
+          "id": "label.teaBaseCode",
+          "name": "茶底編號對照",
+          "level": "品牌／品項",
+          "required": "選填",
+          "description": "用編號介紹基底茶，並對應到品項。",
+          "applicableBrandCount": 1,
+          "applicableBrands": [
+            "八曜和茶"
+          ],
+          "examples": [
+            {
+              "brand": "八曜和茶",
+              "evidence": "茶品編號 8YO、307、308、406、505"
+            }
+          ]
+        },
+        {
+          "id": "label.ingredientClaim",
+          "name": "成分或原料聲明",
+          "level": "品項／品牌",
+          "required": "選填",
+          "description": "記錄原料或成分的文字聲明。",
+          "applicableBrandCount": 3,
+          "applicableBrands": [
+            "序",
+            "清心福全",
+            "茶の魔手"
+          ],
+          "examples": [
+            {
+              "brand": "序",
+              "evidence": "100% 台糖甘蔗液糖、100% 原葉茶、0 人工反式脂肪、整顆蘋果現榨"
+            },
+            {
+              "brand": "清心福全",
+              "evidence": "本店使用台灣小農崙背鮮乳"
+            },
+            {
+              "brand": "茶の魔手",
+              "evidence": "調和風味註明蔬果汁未達10%"
+            }
+          ]
+        },
+        {
+          "id": "label.temperatureIcon",
+          "name": "冷熱圖示",
+          "level": "品項",
+          "required": "選填",
+          "description": "用圖示標示冷飲、熱飲或可熱飲。",
+          "applicableBrandCount": 8,
+          "applicableBrands": [
+            "CoCo都可",
+            "得正",
+            "清心福全",
+            "待確認（UG 奶茶）",
+            "龜記",
+            "麻古茶坊",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "鮮茶道 Presotea"
+          ],
+          "examples": [
+            {
+              "brand": "龜記",
+              "evidence": "冷飲與熱飲用圓點顏色區分"
+            },
+            {
+              "brand": "麻古茶坊",
+              "evidence": "品項旁標冷、熱或冷/熱"
+            }
+          ]
+        },
+        {
+          "id": "label.unknown",
+          "name": "意義不明圖示",
+          "level": "品項",
+          "required": "選填",
+          "description": "圖示意義不明時，先記錄圖示存在，並標為待確認。",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶"
+          ],
+          "examples": [
+            {
+              "brand": "茶の魔手",
+              "evidence": "藍色圖示標示部分品項，意義未說明"
+            },
+            {
+              "brand": "八曜和茶",
+              "evidence": "部分品項旁小圖示意義待確認"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "M7-R1",
+          "text": "標籤由品牌自訂名稱、圖示與顏色。系統提供常用標籤清單，但不限制只能用這些標籤。",
+          "required": "選填",
+          "applicableBrandCount": 14,
+          "applicableBrands": [
+            "CoCo都可",
+            "茶の魔手",
+            "八曜和茶",
+            "得正",
+            "清心福全",
+            "50嵐",
+            "待確認（UG 奶茶）",
+            "CITY MILK",
+            "序",
+            "迷客夏",
+            "龜記",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ]
+        },
+        {
+          "id": "M7-R2",
+          "text": "圖示意義不明時，不推測意義，標為待確認。",
+          "required": "必填",
+          "applicableBrandCount": 2,
+          "applicableBrands": [
+            "茶の魔手",
+            "八曜和茶"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "number": 8,
+      "name": "特殊邊界案例清單",
+      "purpose": "列出最容易讓一般菜單後台裝不下的真實設計，並說明通用模板如何用設定包容，不需要改程式。",
+      "fields": [],
+      "rules": [],
+      "cases": [
+        {
+          "id": "E1",
+          "name": "同一品牌內，不同分類使用不同規格欄",
+          "brands": [
+            "CoCo都可",
+            "待確認（UG 奶茶）",
+            "麻古茶坊",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "迷客夏",
+            "清心福全"
+          ],
+          "evidence": [
+            "CoCo都可：咖啡標 14oz / L；果粒茶只有 L；多數 M / L",
+            "待確認（UG 奶茶）：純茶與果香只有 L；抹茶與奶蓋只有 M",
+            "麻古茶坊：多數 L／瓶；咖啡為 M；芝芝為 M／L"
+          ],
+          "whyHard": "一般後台常固定只有 M／L 兩欄。",
+          "templateSolution": "品牌先建立規格欄清單。分類設定預設規格欄。品項可以覆蓋。沒有販售的規格留空。"
+        },
+        {
+          "id": "E2",
+          "name": "規格欄不是容量，而是做法或包裝",
+          "brands": [
+            "八曜和茶",
+            "麻古茶坊",
+            "鮮茶道 Presotea"
+          ],
+          "evidence": [
+            "八曜和茶：鮮乳定製部分品項分茶乳 / 乳茶",
+            "麻古茶坊、鮮茶道：L／瓶"
+          ],
+          "whyHard": "固定的容量欄位裝不下「茶乳／乳茶」或「瓶」。",
+          "templateSolution": "規格欄有「類型」設定：容量、做法、包裝、數量。名稱由品牌自訂。"
+        },
+        {
+          "id": "E3",
+          "name": "點心以入數計價",
+          "brands": [
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "茶の魔手"
+          ],
+          "evidence": [
+            "待確認（酪梨奶蓋／玉露青茶）：酪梨奶蓋泡芙 $85/2入 $170/4入 $255/6入",
+            "茶の魔手：點心厚片單一價格 30"
+          ],
+          "whyHard": "飲品規格欄無法表示 2入、4入、6入。",
+          "templateSolution": "商品類型設為「點心」。規格欄類型設為「數量」。"
+        },
+        {
+          "id": "E4",
+          "name": "熱飲使用不同規格或另列價格",
+          "brands": [
+            "序",
+            "待確認（酪梨奶蓋／玉露青茶）"
+          ],
+          "evidence": [
+            "序：冷飲 M/L，熱飲 M；熱飲另列價格；500c.c 為熱飲容量",
+            "待確認（酪梨奶蓋／玉露青茶）：熱飲僅提供中杯"
+          ],
+          "whyHard": "冷飲與熱飲的規格和價格不同。",
+          "templateSolution": "品項或分類設定「熱飲限定規格」。價格可以依溫度分開記錄。"
+        },
+        {
+          "id": "E5",
+          "name": "客製調整依分類限制",
+          "brands": [
+            "龜記",
+            "序",
+            "待確認（UG 奶茶）"
+          ],
+          "evidence": [
+            "龜記：燕麥奶 +10，限小農系列；純蜜 +20，限醇萃、奶茶、小農系列",
+            "序：熱飲、果香特調系列不提供加料奶蓋",
+            "待確認（UG 奶茶）：靜岡抹茶、雲頂奶蓋固定少冰不可加料"
+          ],
+          "whyHard": "一般後台的加料清單對全部品項開放。",
+          "templateSolution": "分類設定可用加料清單或不可加料。品項可以覆蓋。"
+        },
+        {
+          "id": "E6",
+          "name": "甜度或冰量有最低值或固定值",
+          "brands": [
+            "待確認（UG 奶茶）",
+            "待確認（酪梨奶蓋／玉露青茶）",
+            "序",
+            "得正"
+          ],
+          "evidence": [
+            "待確認（UG 奶茶）：青檸桂蜜最低三分糖、固定微冰",
+            "待確認（酪梨奶蓋／玉露青茶）：部分最低甜度 1 分糖",
+            "序：部分品項最低微糖微冰",
+            "得正：奶蓋固定少冰"
+          ],
+          "whyHard": "一般後台只提供全品牌共用的甜度冰量表。",
+          "templateSolution": "分類或品項設定固定甜度、最低甜度、固定冰量、最低冰量。系統依序套用品項、分類、品牌設定。"
+        },
+        {
+          "id": "E7",
+          "name": "冰量用百分比、顆數或口感描述",
+          "brands": [
+            "八曜和茶",
+            "CITY MILK"
+          ],
+          "evidence": [
+            "八曜和茶：35%冰、五顆冰、完全去冰、溫、熱",
+            "CITY MILK：冰塊（固定冰沙）、微冰（半冰沙）、去冰（冰淇凌口感）、完全去冰"
+          ],
+          "whyHard": "固定的冰量選項無法表示顆數或冰沙口感。",
+          "templateSolution": "冰量段數由品牌自行輸入名稱，並可附加說明文字。"
+        },
+        {
+          "id": "E8",
+          "name": "瓶裝規格連動回購折價與空瓶販售",
+          "brands": [
+            "鮮茶道 Presotea",
+            "麻古茶坊"
+          ],
+          "evidence": [
+            "鮮茶道：持鮮茶道Pro瓶 回購「瓶」裝規格飲品 折20元；Pro空瓶 30元/個",
+            "麻古茶坊：攜帶「麻古美日瓶」回購瓶裝任一飲品現折10元"
+          ],
+          "whyHard": "優惠需要指定規格，空瓶又是另一種商品。",
+          "templateSolution": "促銷設定適用規格。空瓶與提袋設為「周邊袋瓶」商品類型。"
+        }
+      ]
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "E1",
+      "name": "同一品牌內，不同分類使用不同規格欄",
+      "brands": [
+        "CoCo都可",
+        "待確認（UG 奶茶）",
+        "麻古茶坊",
+        "待確認（酪梨奶蓋／玉露青茶）",
+        "迷客夏",
+        "清心福全"
+      ],
+      "evidence": [
+        "CoCo都可：咖啡標 14oz / L；果粒茶只有 L；多數 M / L",
+        "待確認（UG 奶茶）：純茶與果香只有 L；抹茶與奶蓋只有 M",
+        "麻古茶坊：多數 L／瓶；咖啡為 M；芝芝為 M／L"
+      ],
+      "whyHard": "一般後台常固定只有 M／L 兩欄。",
+      "templateSolution": "品牌先建立規格欄清單。分類設定預設規格欄。品項可以覆蓋。沒有販售的規格留空。"
+    },
+    {
+      "id": "E2",
+      "name": "規格欄不是容量，而是做法或包裝",
+      "brands": [
+        "八曜和茶",
+        "麻古茶坊",
+        "鮮茶道 Presotea"
+      ],
+      "evidence": [
+        "八曜和茶：鮮乳定製部分品項分茶乳 / 乳茶",
+        "麻古茶坊、鮮茶道：L／瓶"
+      ],
+      "whyHard": "固定的容量欄位裝不下「茶乳／乳茶」或「瓶」。",
+      "templateSolution": "規格欄有「類型」設定：容量、做法、包裝、數量。名稱由品牌自訂。"
+    },
+    {
+      "id": "E3",
+      "name": "點心以入數計價",
+      "brands": [
+        "待確認（酪梨奶蓋／玉露青茶）",
+        "茶の魔手"
+      ],
+      "evidence": [
+        "待確認（酪梨奶蓋／玉露青茶）：酪梨奶蓋泡芙 $85/2入 $170/4入 $255/6入",
+        "茶の魔手：點心厚片單一價格 30"
+      ],
+      "whyHard": "飲品規格欄無法表示 2入、4入、6入。",
+      "templateSolution": "商品類型設為「點心」。規格欄類型設為「數量」。"
+    },
+    {
+      "id": "E4",
+      "name": "熱飲使用不同規格或另列價格",
+      "brands": [
+        "序",
+        "待確認（酪梨奶蓋／玉露青茶）"
+      ],
+      "evidence": [
+        "序：冷飲 M/L，熱飲 M；熱飲另列價格；500c.c 為熱飲容量",
+        "待確認（酪梨奶蓋／玉露青茶）：熱飲僅提供中杯"
+      ],
+      "whyHard": "冷飲與熱飲的規格和價格不同。",
+      "templateSolution": "品項或分類設定「熱飲限定規格」。價格可以依溫度分開記錄。"
+    },
+    {
+      "id": "E5",
+      "name": "客製調整依分類限制",
+      "brands": [
+        "龜記",
+        "序",
+        "待確認（UG 奶茶）"
+      ],
+      "evidence": [
+        "龜記：燕麥奶 +10，限小農系列；純蜜 +20，限醇萃、奶茶、小農系列",
+        "序：熱飲、果香特調系列不提供加料奶蓋",
+        "待確認（UG 奶茶）：靜岡抹茶、雲頂奶蓋固定少冰不可加料"
+      ],
+      "whyHard": "一般後台的加料清單對全部品項開放。",
+      "templateSolution": "分類設定可用加料清單或不可加料。品項可以覆蓋。"
+    },
+    {
+      "id": "E6",
+      "name": "甜度或冰量有最低值或固定值",
+      "brands": [
+        "待確認（UG 奶茶）",
+        "待確認（酪梨奶蓋／玉露青茶）",
+        "序",
+        "得正"
+      ],
+      "evidence": [
+        "待確認（UG 奶茶）：青檸桂蜜最低三分糖、固定微冰",
+        "待確認（酪梨奶蓋／玉露青茶）：部分最低甜度 1 分糖",
+        "序：部分品項最低微糖微冰",
+        "得正：奶蓋固定少冰"
+      ],
+      "whyHard": "一般後台只提供全品牌共用的甜度冰量表。",
+      "templateSolution": "分類或品項設定固定甜度、最低甜度、固定冰量、最低冰量。系統依序套用品項、分類、品牌設定。"
+    },
+    {
+      "id": "E7",
+      "name": "冰量用百分比、顆數或口感描述",
+      "brands": [
+        "八曜和茶",
+        "CITY MILK"
+      ],
+      "evidence": [
+        "八曜和茶：35%冰、五顆冰、完全去冰、溫、熱",
+        "CITY MILK：冰塊（固定冰沙）、微冰（半冰沙）、去冰（冰淇凌口感）、完全去冰"
+      ],
+      "whyHard": "固定的冰量選項無法表示顆數或冰沙口感。",
+      "templateSolution": "冰量段數由品牌自行輸入名稱，並可附加說明文字。"
+    },
+    {
+      "id": "E8",
+      "name": "瓶裝規格連動回購折價與空瓶販售",
+      "brands": [
+        "鮮茶道 Presotea",
+        "麻古茶坊"
+      ],
+      "evidence": [
+        "鮮茶道：持鮮茶道Pro瓶 回購「瓶」裝規格飲品 折20元；Pro空瓶 30元/個",
+        "麻古茶坊：攜帶「麻古美日瓶」回購瓶裝任一飲品現折10元"
+      ],
+      "whyHard": "優惠需要指定規格，空瓶又是另一種商品。",
+      "templateSolution": "促銷設定適用規格。空瓶與提袋設為「周邊袋瓶」商品類型。"
+    }
+  ],
+  "pending": [
+    "待確認（UG 奶茶）、待確認（酪梨奶蓋／玉露青茶）：品牌名稱未印在圖上。",
+    "CITY MILK：是否即「都可」待確認。",
+    "CoCo都可、得正、待確認（UG 奶茶）、鮮茶道：圖面沒有完整甜度選項。",
+    "CoCo都可：圖面沒有冰量選項。",
+    "清心福全：加料各項加價金額看不清；甜度是否還有其他選項待確認。",
+    "50嵐、鮮茶道：圖面沒有加料價格。",
+    "茶の魔手：藍色圖示意義未說明；買五送一除外飲品未列出；加料價格原文記為「三階」但列出 4 個金額。",
+    "八曜和茶：部分品項旁小圖示意義待確認。",
+    "待確認（UG 奶茶）：奶牛圖示意義待確認。",
+    "本批資料沒有「固定甜度」與「免費加料」的案例。兩個欄位保留，預設不啟用。"
+  ]
+}
