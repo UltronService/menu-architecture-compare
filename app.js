@@ -1333,6 +1333,8 @@
   let dataStructureLoaded = false;
   /** @type {boolean} */
   let guijiLoaded = false;
+  /** @type {boolean} */
+  let proposalLoaded = false;
 
   /** @type {Record<string, string>} */
   const VIEW_TITLES = {
@@ -1341,6 +1343,7 @@
     visual: "菜單視覺架構比對",
     datastructure: "菜單內容資料結構比對",
     guiji: "龜記現有後台與通用模板對應比較",
+    proposal: "新後台調整建議",
   };
 
   /** @type {Record<string, string>} */
@@ -1350,9 +1353,10 @@
     visual: "visual",
     datastructure: "datastructure",
     guiji: "guiji-compare",
+    proposal: "new-cms-proposal",
   };
 
-  /** @type {Record<string, "compare" | "template" | "visual" | "datastructure" | "guiji">} */
+  /** @type {Record<string, "compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal">} */
   const HASH_VIEW = {
     "": "compare",
     compare: "compare",
@@ -1360,10 +1364,11 @@
     visual: "visual",
     datastructure: "datastructure",
     "guiji-compare": "guiji",
+    "new-cms-proposal": "proposal",
   };
 
   /**
-   * @returns {"compare" | "template" | "visual" | "datastructure" | "guiji"}
+   * @returns {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"}
    */
   function getViewFromHash() {
     const raw = location.hash.replace(/^#/, "").trim();
@@ -1375,12 +1380,19 @@
   }
 
   /**
-   * @param {"compare" | "template" | "visual" | "datastructure" | "guiji"} view
+   * @param {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"} view
    * @param {boolean} [updateHash]
    */
   function switchView(view, updateHash = true) {
     const pageTitle = document.getElementById("page-title");
-    const viewIds = ["compare", "template", "visual", "datastructure", "guiji"];
+    const viewIds = [
+      "compare",
+      "template",
+      "visual",
+      "datastructure",
+      "guiji",
+      "proposal",
+    ];
 
     viewIds.forEach((id) => {
       const panel = document.getElementById(`view-${id}`);
@@ -1411,6 +1423,9 @@
     if (view === "guiji" && !guijiLoaded) {
       void ensureGuijiView();
     }
+    if (view === "proposal" && !proposalLoaded) {
+      void ensureProposalView();
+    }
     if (updateHash) {
       const hash = VIEW_HASH[view] ?? "";
       const next = hash ? `#${hash}` : `${location.pathname}${location.search}`;
@@ -1429,10 +1444,11 @@
           view === "template" ||
           view === "visual" ||
           view === "datastructure" ||
-          view === "guiji"
+          view === "guiji" ||
+          view === "proposal"
         ) {
           switchView(
-            /** @type {"compare" | "template" | "visual" | "datastructure" | "guiji"} */ (
+            /** @type {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"} */ (
               view
             )
           );
@@ -1500,6 +1516,21 @@
       guijiLoaded = true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "龜記後台對應比較載入失敗";
+      showFatal(msg);
+    }
+  }
+
+  async function ensureProposalView() {
+    const api = window.MenuNewCmsProposalView;
+    if (!api || proposalLoaded) {
+      return;
+    }
+    try {
+      const data = await api.fetchNewCmsProposal();
+      api.renderProposalView(data);
+      proposalLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "新後台調整建議載入失敗";
       showFatal(msg);
     }
   }
