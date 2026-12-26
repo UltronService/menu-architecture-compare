@@ -15,6 +15,7 @@ async function assertJsonFiles() {
     "data/visual-architecture.json",
     "data/data-structure-compare.json",
     "data/guiji-cms-comparison.json",
+    "data/new-cms-proposal.json",
   ];
   for (const rel of files) {
     const raw = await readFile(`${repoRoot}${rel}`, "utf8");
@@ -26,7 +27,7 @@ async function assertJsonFiles() {
  * @param {import('playwright').Browser} browser
  * @param {string} name
  * @param {import('playwright').BrowserContextOptions} options
- * @param {'compare' | 'template' | 'visual' | 'datastructure' | 'guiji'} mode
+ * @param {'compare' | 'template' | 'visual' | 'datastructure' | 'guiji' | 'proposal'} mode
  */
 async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
@@ -45,6 +46,7 @@ async function runViewport(browser, name, options, mode) {
     visual: "visual",
     datastructure: "datastructure",
     guiji: "guiji-compare",
+    proposal: "new-cms-proposal",
   };
   const hash = hashByMode[mode] ? `#${hashByMode[mode]}` : "";
   const res = await page.goto(`${base}${hash}`, { waitUntil: "networkidle" });
@@ -132,6 +134,31 @@ async function runViewport(browser, name, options, mode) {
     await page.waitForSelector("#visual-brands .visual-brand-card", { timeout: 10000 });
     const shotName =
       name === "desktop" ? "verify-visual-desktop" : "verify-visual-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
+  } else if (mode === "proposal") {
+    await page.waitForSelector("#view-proposal:not([hidden])", { timeout: 10000 });
+    await page.waitForSelector("#ncp-banner .ncp-banner-text", { timeout: 15000 });
+    await page.waitForSelector(".ncp-adjust-card", { timeout: 15000 });
+    const adjustCount = await page.locator(".ncp-adjust-card").count();
+    if (adjustCount !== 6) {
+      throw new Error(`${name}: expected 6 adjustment cards, got ${adjustCount}`);
+    }
+    await page.waitForSelector(".ncp-road-card", { timeout: 8000 });
+    const roadCount = await page.locator(".ncp-road-card").count();
+    if (roadCount !== 3) {
+      throw new Error(`${name}: expected 3 roadmap phases, got ${roadCount}`);
+    }
+    const vp =
+      name === "desktop"
+        ? { width: 1440, height: 900 }
+        : { width: 390, height: 844 };
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(300);
+    const shotName =
+      name === "desktop" ? "verify-new-cms-desktop" : "verify-new-cms-mobile";
     await page.screenshot({
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
@@ -265,6 +292,18 @@ try {
     "guiji"
   );
   await runViewport(browser, "mobile", devices["iPhone 13"], "guiji");
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1440, height: 900 } },
+    "proposal"
+  );
+  await runViewport(
+    browser,
+    "mobile",
+    { viewport: { width: 390, height: 844 } },
+    "proposal"
+  );
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
     process.exit(1);

@@ -67,6 +67,15 @@
           >
             龜記後台對應比較
           </button>
+          <button
+            type="button"
+            id="tab-proposal"
+            class="view-tab"
+            aria-selected="false"
+            data-view="proposal"
+          >
+            新後台調整建議
+          </button>
         </nav>
       </div>
     </header>
@@ -515,9 +524,49 @@
       </section>
     </main>
 
+    <main
+      id="view-proposal"
+      class="main view-panel"
+      hidden
+      aria-labelledby="ncp-heading"
+    >
+      <header class="template-hero visual-hero">
+        <h2 id="ncp-heading">新後台調整建議</h2>
+        <div id="ncp-meta" class="template-meta"></div>
+      </header>
+
+      <section class="template-section" aria-label="核心原則">
+        <div id="ncp-banner" class="ncp-principle-banner"></div>
+      </section>
+
+      <section class="template-section" aria-label="新資料層級">
+        <h3 class="section-title">流程圖 1 · 新資料層級</h3>
+        <div id="ncp-layer-flow"></div>
+      </section>
+
+      <section class="template-section" aria-label="三層規則優先順序">
+        <h3 class="section-title">流程圖 2 · 三層規則優先順序</h3>
+        <div id="ncp-rules-flow"></div>
+      </section>
+
+      <section class="template-section" aria-label="六項調整">
+        <h3 class="section-title">6 項調整</h3>
+        <div id="ncp-adjustments"></div>
+      </section>
+
+      <section class="template-section" aria-label="三階段路線圖">
+        <h3 class="section-title">流程圖 3 · 3 階段路線圖</h3>
+        <div id="ncp-roadmap"></div>
+      </section>
+
+      <section class="template-section" aria-label="待確認備註">
+        <div id="ncp-footer-note" class="ncp-footer-note"></div>
+      </section>
+    </main>
+
     <footer class="site-footer">
       <p>
-        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>、<code>data/guiji-cms-comparison.json</code>
+        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>、<code>data/guiji-cms-comparison.json</code>、<code>data/new-cms-proposal.json</code>
         · 靜態比對頁，不修改原始資料
       </p>
     </footer>
@@ -543,6 +592,7 @@
     <script src="visual.js" defer></script>
     <script src="datastructure.js" defer></script>
     <script src="guiji.js" defer></script>
+    <script src="new-cms-proposal.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>
