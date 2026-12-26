@@ -1335,6 +1335,8 @@
   let guijiLoaded = false;
   /** @type {boolean} */
   let proposalLoaded = false;
+  /** @type {boolean} */
+  let wireframesLoaded = false;
 
   /** @type {Record<string, string>} */
   const VIEW_TITLES = {
@@ -1344,6 +1346,7 @@
     datastructure: "菜單內容資料結構比對",
     guiji: "龜記現有後台與通用模板對應比較",
     proposal: "新後台調整建議",
+    wireframes: "後台畫面草圖",
   };
 
   /** @type {Record<string, string>} */
@@ -1354,9 +1357,10 @@
     datastructure: "datastructure",
     guiji: "guiji-compare",
     proposal: "new-cms-proposal",
+    wireframes: "cms-wireframes",
   };
 
-  /** @type {Record<string, "compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal">} */
+  /** @type {Record<string, "compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal" | "wireframes">} */
   const HASH_VIEW = {
     "": "compare",
     compare: "compare",
@@ -1365,10 +1369,11 @@
     datastructure: "datastructure",
     "guiji-compare": "guiji",
     "new-cms-proposal": "proposal",
+    "cms-wireframes": "wireframes",
   };
 
   /**
-   * @returns {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"}
+   * @returns {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal" | "wireframes"}
    */
   function getViewFromHash() {
     const raw = location.hash.replace(/^#/, "").trim();
@@ -1380,7 +1385,7 @@
   }
 
   /**
-   * @param {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"} view
+   * @param {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal" | "wireframes"} view
    * @param {boolean} [updateHash]
    */
   function switchView(view, updateHash = true) {
@@ -1392,6 +1397,7 @@
       "datastructure",
       "guiji",
       "proposal",
+      "wireframes",
     ];
 
     viewIds.forEach((id) => {
@@ -1426,6 +1432,9 @@
     if (view === "proposal" && !proposalLoaded) {
       void ensureProposalView();
     }
+    if (view === "wireframes" && !wireframesLoaded) {
+      void ensureWireframesView();
+    }
     if (updateHash) {
       const hash = VIEW_HASH[view] ?? "";
       const next = hash ? `#${hash}` : `${location.pathname}${location.search}`;
@@ -1445,10 +1454,11 @@
           view === "visual" ||
           view === "datastructure" ||
           view === "guiji" ||
-          view === "proposal"
+          view === "proposal" ||
+          view === "wireframes"
         ) {
           switchView(
-            /** @type {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal"} */ (
+            /** @type {"compare" | "template" | "visual" | "datastructure" | "guiji" | "proposal" | "wireframes"} */ (
               view
             )
           );
@@ -1531,6 +1541,21 @@
       proposalLoaded = true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "新後台調整建議載入失敗";
+      showFatal(msg);
+    }
+  }
+
+  async function ensureWireframesView() {
+    const api = window.MenuCmsWireframesView;
+    if (!api || wireframesLoaded) {
+      return;
+    }
+    try {
+      const bundle = await api.fetchWireframesBundle();
+      api.renderWireframesView(bundle.wireframes, bundle.brands);
+      wireframesLoaded = true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "後台畫面草圖載入失敗";
       showFatal(msg);
     }
   }

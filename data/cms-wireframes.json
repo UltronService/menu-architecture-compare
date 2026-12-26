@@ -1,0 +1,47 @@
+{
+  "title": "後台畫面草圖",
+  "generatedAt": "2026-12-26（台北時間）",
+  "mode": "給負責人看的靜態畫面流程與線框稿。尚未開發真實後台，僅示意操作順序與欄位配置。",
+  "footerNote": "品項單價若圖面未印或未收錄，線框一律顯示「待確認」，不臆測數字。",
+  "decisions": [
+    {
+      "label": "技術底",
+      "text": "以龜記現有後台（FireCMS + Firebase）為基礎，改成通用模板；每個品牌各自安裝一份，各有獨立 Firebase／Firestore 資料庫。"
+    },
+    {
+      "label": "權限",
+      "text": "品牌行銷人員可編輯與發布菜單相關畫面；奧創在每個品牌後台另有管理員帳號，並可進入帳號管理。"
+    },
+    {
+      "label": "試做品牌",
+      "text": "第一批：龜記、50嵐。"
+    },
+    {
+      "label": "發布流程",
+      "text": "沿用龜記：菜單期狀態為 草稿 → 已排程 → 已發布 → 已結束。"
+    }
+  ],
+  "menuPeriodStatuses": ["草稿", "已排程", "已發布", "已結束"],
+  "screenFlow": [
+    { "id": "login", "label": "登入", "roles": "marketing,admin" },
+    { "id": "brand", "label": "品牌設定", "roles": "marketing,admin" },
+    { "id": "specs", "label": "規格欄與選項設定", "roles": "marketing,admin" },
+    { "id": "categories", "label": "分類管理", "roles": "marketing,admin" },
+    { "id": "items", "label": "品項編輯", "roles": "marketing,admin" },
+    { "id": "period", "label": "菜單期", "roles": "marketing,admin" },
+    { "id": "preview", "label": "預覽", "roles": "marketing,admin" },
+    { "id": "publish", "label": "發布", "roles": "marketing,admin" },
+    { "id": "accounts", "label": "帳號管理", "roles": "admin" }
+  ],
+  "pilotBrandNames": ["龜記", "50嵐"],
+  "wireframeScreens": [
+    { "id": "login", "title": "1. 登入", "dualBrand": false, "adminOnly": false },
+    { "id": "brand-settings", "title": "2. 品牌設定", "dualBrand": true, "adminOnly": false },
+    { "id": "spec-options", "title": "3. 規格欄與選項設定", "dualBrand": true, "adminOnly": false },
+    { "id": "categories", "title": "4. 分類管理", "dualBrand": true, "adminOnly": false },
+    { "id": "item-edit", "title": "5. 品項編輯", "dualBrand": true, "adminOnly": false },
+    { "id": "menu-period", "title": "6. 菜單期與發布", "dualBrand": true, "adminOnly": false },
+    { "id": "preview", "title": "7. 預覽", "dualBrand": true, "adminOnly": false },
+    { "id": "accounts", "title": "8. 帳號管理", "dualBrand": false, "adminOnly": true }
+  ]
+}

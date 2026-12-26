@@ -16,6 +16,7 @@ async function assertJsonFiles() {
     "data/data-structure-compare.json",
     "data/guiji-cms-comparison.json",
     "data/new-cms-proposal.json",
+    "data/cms-wireframes.json",
   ];
   for (const rel of files) {
     const raw = await readFile(`${repoRoot}${rel}`, "utf8");
@@ -27,7 +28,7 @@ async function assertJsonFiles() {
  * @param {import('playwright').Browser} browser
  * @param {string} name
  * @param {import('playwright').BrowserContextOptions} options
- * @param {'compare' | 'template' | 'visual' | 'datastructure' | 'guiji' | 'proposal'} mode
+ * @param {'compare' | 'template' | 'visual' | 'datastructure' | 'guiji' | 'proposal' | 'wireframes'} mode
  */
 async function runViewport(browser, name, options, mode) {
   const context = await browser.newContext(options);
@@ -47,6 +48,7 @@ async function runViewport(browser, name, options, mode) {
     datastructure: "datastructure",
     guiji: "guiji-compare",
     proposal: "new-cms-proposal",
+    wireframes: "cms-wireframes",
   };
   const hash = hashByMode[mode] ? `#${hashByMode[mode]}` : "";
   const res = await page.goto(`${base}${hash}`, { waitUntil: "networkidle" });
@@ -159,6 +161,28 @@ async function runViewport(browser, name, options, mode) {
     await page.waitForTimeout(300);
     const shotName =
       name === "desktop" ? "verify-new-cms-desktop" : "verify-new-cms-mobile";
+    await page.screenshot({
+      path: `${outDir}/${shotName}.png`,
+      fullPage: true,
+    });
+  } else if (mode === "wireframes") {
+    await page.waitForSelector("#view-wireframes:not([hidden])", { timeout: 10000 });
+    await page.waitForSelector(".cwf-decision-list li", { timeout: 15000 });
+    await page.waitForSelector(".cwf-wire-card", { timeout: 15000 });
+    const cardCount = await page.locator(".cwf-wire-card").count();
+    if (cardCount !== 8) {
+      throw new Error(`${name}: expected 8 wireframe cards, got ${cardCount}`);
+    }
+    await page.locator(".cwf-brand-btn[data-cwf-brand='w50']").first().click();
+    await page.waitForTimeout(200);
+    const vp =
+      name === "desktop"
+        ? { width: 1440, height: 900 }
+        : { width: 390, height: 844 };
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(300);
+    const shotName =
+      name === "desktop" ? "verify-wireframes-desktop" : "verify-wireframes-mobile";
     await page.screenshot({
       path: `${outDir}/${shotName}.png`,
       fullPage: true,
@@ -303,6 +327,18 @@ try {
     "mobile",
     { viewport: { width: 390, height: 844 } },
     "proposal"
+  );
+  await runViewport(
+    browser,
+    "desktop",
+    { viewport: { width: 1440, height: 900 } },
+    "wireframes"
+  );
+  await runViewport(
+    browser,
+    "mobile",
+    { viewport: { width: 390, height: 844 } },
+    "wireframes"
   );
   if (consoleErrors.length) {
     console.error("CONSOLE_ERRORS", consoleErrors.join("\n"));
