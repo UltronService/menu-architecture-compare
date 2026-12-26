@@ -76,6 +76,15 @@
           >
             新後台調整建議
           </button>
+          <button
+            type="button"
+            id="tab-wireframes"
+            class="view-tab"
+            aria-selected="false"
+            data-view="wireframes"
+          >
+            後台畫面草圖
+          </button>
         </nav>
       </div>
     </header>
@@ -564,9 +573,41 @@
       </section>
     </main>
 
+    <main
+      id="view-wireframes"
+      class="main view-panel"
+      hidden
+      aria-labelledby="cwf-heading"
+    >
+      <header class="template-hero visual-hero">
+        <h2 id="cwf-heading">後台畫面草圖</h2>
+        <div id="cwf-meta" class="template-meta"></div>
+      </header>
+
+      <section class="template-section" aria-label="決策摘要">
+        <h3 class="section-title">決策摘要</h3>
+        <div id="cwf-decisions" class="cwf-decision-box"></div>
+      </section>
+
+      <section class="template-section" aria-label="畫面流程">
+        <h3 class="section-title">畫面流程圖</h3>
+        <div id="cwf-screen-flow"></div>
+      </section>
+
+      <section class="template-section" aria-label="線框稿">
+        <h3 class="section-title">8 張後台線框稿</h3>
+        <p class="filter-hint">可切換龜記／50嵐範例。資料來自 <code>data/brands.json</code>，未收錄價格顯示「待確認」。</p>
+        <div id="cwf-wireframes"></div>
+      </section>
+
+      <section class="template-section" aria-label="備註">
+        <div id="cwf-footer-note" class="cwf-footer-note"></div>
+      </section>
+    </main>
+
     <footer class="site-footer">
       <p>
-        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>、<code>data/guiji-cms-comparison.json</code>、<code>data/new-cms-proposal.json</code>
+        資料來源：<code>data/brands.json</code>、<code>data/universal-template-spec.json</code>、<code>data/visual-architecture.json</code>、<code>data/data-structure-compare.json</code>、<code>data/guiji-cms-comparison.json</code>、<code>data/new-cms-proposal.json</code>、<code>data/cms-wireframes.json</code>
         · 靜態比對頁，不修改原始資料
       </p>
     </footer>
@@ -593,6 +634,7 @@
     <script src="datastructure.js" defer></script>
     <script src="guiji.js" defer></script>
     <script src="new-cms-proposal.js" defer></script>
+    <script src="cms-wireframes.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>
